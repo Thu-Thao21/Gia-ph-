@@ -393,12 +393,10 @@ export const ClanEventsModule: React.FC<ClanEventsModuleProps> = ({
             </div>
           </div>
           <div className="hero-actions">
-            {activeTab === 'events' && (
+            {canManage && activeTab === 'events' && (
               <button
                 type="button"
                 className="event-primary"
-                disabled={!canManage}
-                title={!canManage ? 'Chỉ Chủ dòng họ có quyền tạo sự kiện' : undefined}
                 onClick={() => openEventForm()}
               >
                 <FeatureIcon name="plus" /> Thêm sự kiện
@@ -620,9 +618,11 @@ export const ClanEventsModule: React.FC<ClanEventsModuleProps> = ({
                 title="Không tìm thấy sự kiện phù hợp"
                 description="Thử thay đổi từ khóa hoặc bộ lọc để xem các hoạt động khác của dòng họ."
                 action={
-                  <button type="button" className="event-primary" onClick={() => openEventForm()}>
-                    Tạo sự kiện mới
-                  </button>
+                  canManage ? (
+                    <button type="button" className="event-primary" onClick={() => openEventForm()}>
+                      Tạo sự kiện mới
+                    </button>
+                  ) : undefined
                 }
               />
             )}

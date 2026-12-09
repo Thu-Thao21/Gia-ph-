@@ -116,6 +116,15 @@ export const isNodeExpanded = (node: ErgoTreeNode, expandedIds: Set<string>): bo
 // 1. VERTICAL LAYOUT ENGINE (Top-to-Bottom Pedigree)
 // ============================================================================
 
+function areUnmarriedLeafChildren(node: ErgoTreeNode, showSpouse: boolean): boolean {
+  if (!node.children || node.children.length < 2) return false;
+  return node.children.every((c) => {
+    const hasSp = showSpouse && Boolean(c.spouses && c.spouses.length > 0);
+    const hasCh = Boolean(c.children && c.children.length > 0);
+    return !hasSp && !hasCh;
+  });
+}
+
 function measureSubtreeVertical(
   node: ErgoTreeNode,
   expandedIds: Set<string>,
@@ -135,6 +144,12 @@ function measureSubtreeVertical(
   if (!hasChildren || !isExpanded || (maxGeneration > 0 && (node.generation || 1) >= maxGeneration)) {
     if (memo) memo.set(node.id, unitWidth);
     return unitWidth;
+  }
+
+  if (options?.zigzagCompact && areUnmarriedLeafChildren(node, showSpouse)) {
+    const res = Math.max(unitWidth, SINGLE_WIDTH + 24);
+    if (memo) memo.set(node.id, res);
+    return res;
   }
 
   let childrenTotalW = 0;
@@ -225,24 +240,33 @@ function positionUnitVertical(
   // Children units centered underneath
   const childrenUnits: LayoutUnit[] = [];
   if (hasChildren && isExpanded && (maxGeneration === 0 || level < maxGeneration)) {
-    const childWidths = node.children.map((c) => measureSubtreeVertical(c, expandedIds, memo, options));
-    const totalChildW = childWidths.reduce(
-      (sum, w, idx) => sum + w + (idx < childWidths.length - 1 ? siblingGap : 0),
-      0
-    );
+    if (zigzagCompact && areUnmarriedLeafChildren(node, showSpouse)) {
+      const colLeftX = leftX + (subtreeW - SINGLE_WIDTH) / 2;
+      const startY = unitY + CARD_HEIGHT + 44;
+      node.children.forEach((child, idx) => {
+        const childUnit = positionUnitVertical(child, colLeftX, level + 1, expandedIds, flatList, memo, options);
+        const stackedY = startY + idx * (CARD_HEIGHT + 16);
+        const dy = stackedY - childUnit.y;
+        childUnit.y = stackedY;
+        childUnit.bloodCardCenterY += dy;
+        childUnit.parentStemY += dy;
+        childrenUnits.push(childUnit);
+      });
+    } else {
+      const childWidths = node.children.map((c) => measureSubtreeVertical(c, expandedIds, memo, options));
+      const totalChildW = childWidths.reduce(
+        (sum, w, idx) => sum + w + (idx < childWidths.length - 1 ? siblingGap : 0),
+        0
+      );
 
-    let childCurrentX = leftX + (subtreeW - totalChildW) / 2;
-    node.children.forEach((child, idx) => {
-      const chW = childWidths[idx];
-      const childUnit = positionUnitVertical(child, childCurrentX, level + 1, expandedIds, flatList, memo, options);
-      if (zigzagCompact && idx % 2 === 1) {
-        childUnit.y += 20;
-        childUnit.bloodCardCenterY += 20;
-        childUnit.parentStemY += 20;
-      }
-      childrenUnits.push(childUnit);
-      childCurrentX += chW + siblingGap;
-    });
+      let childCurrentX = leftX + (subtreeW - totalChildW) / 2;
+      node.children.forEach((child, idx) => {
+        const chW = childWidths[idx];
+        const childUnit = positionUnitVertical(child, childCurrentX, level + 1, expandedIds, flatList, memo, options);
+        childrenUnits.push(childUnit);
+        childCurrentX += chW + siblingGap;
+      });
+    }
   }
 
   const unit: LayoutUnit = {
@@ -486,7 +510,8 @@ export function calculateTreeLayout(
       const fromX = parent.parentStemX;
       const fromY = parent.parentStemY;
       const children = parent.childrenUnits;
-      const midY = fromY + Math.round(VERTICAL_ROW_GAP * 0.45);
+      const firstChildTop = Math.min(...children.map((c) => c.y));
+      const midY = Math.round(fromY + (firstChildTop - fromY) * 0.48);
 
       const childrenDropInfo = children.map((c) => {
         const hasSpouse = Boolean(c.spouseCard);
@@ -522,18 +547,8 @@ export function calculateTreeLayout(
         // Dot on the bus bar where this drop originates
         dropJunctions.push({ x: cp.stemX, y: midY });
 
-        if (cp.hasSpouse) {
-          // Married couple: stem drops from bus bar to fork point, branches horizontally, and drops into both cards
-          const forkY = cp.topY - 20;
-          dropPaths.push(
-            `M ${cp.stemX} ${midY} V ${forkY} M ${cp.husbandX} ${cp.topY} V ${forkY} H ${cp.wifeX} V ${cp.topY}`
-          );
-          // Branching junction dot
-          dropJunctions.push({ x: cp.stemX, y: forkY });
-        } else {
-          // Single child: straight line from bus bar into card top
-          dropPaths.push(`M ${cp.stemX} ${midY} V ${cp.topY}`);
-        }
+        // Straight drop from bus bar to the center of the child (or into the spouse bridge for couples)
+        dropPaths.push(`M ${cp.stemX} ${midY} V ${cp.hasSpouse ? cp.topY + 80 : cp.topY}`);
       });
 
       // 4. Trunk junction dot

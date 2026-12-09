@@ -437,8 +437,8 @@ export const AdminFamilyLinksMgmt: React.FC = () => {
                   HỒ SƠ LIÊN KẾT
                 </span>
                 <h3 className="link-modal-title">Chi Tiết Yêu Cầu Liên Kết</h3>
-                <p className="link-modal-subtitle">
-                  Mã hệ thống: <code>#{selectedRequest.id}</code>
+                <p className="link-modal-subtitle" title={selectedRequest.id}>
+                  Mã hệ thống: <code>#{selectedRequest.id.slice(0, 8)}</code>
                 </p>
               </div>
               <button
@@ -614,8 +614,8 @@ export const AdminFamilyLinksMgmt: React.FC = () => {
                             )}
                             <span className="link-clan-status-badge">Đang hoạt động</span>
                           </div>
-                          <span className="link-clan-id-code">
-                            Mã hệ thống: <code>#{selectedClan.id}</code>
+                          <span className="link-clan-id-code" title={selectedClan.id}>
+                            Mã hệ thống: <code>#{selectedClan.id.slice(0, 8)}</code>
                           </span>
                         </div>
                       </div>

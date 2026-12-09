@@ -48,8 +48,7 @@ async def list_clan_documents(
 ):
     """Danh mục tư liệu lịch sử, văn bia, hình ảnh lưu trữ của dòng họ."""
     f_uuid = _family_uuid(family_id)
-
-    stmt = select(ClanDocument).where(ClanDocument.clan_id == f_uuid).order_by(ClanDocument.created_at.desc())
+    await AccessService(db).require_family_permission(account, str(f_uuid), "family.view")
     if category:
         stmt = stmt.where(ClanDocument.category == category.upper())
 
@@ -80,6 +79,7 @@ async def create_clan_document(
 ):
     """Lưu trữ tư liệu, văn bia hoặc hình ảnh lịch sử mới."""
     f_uuid = _family_uuid(family_id)
+    await AccessService(db).require_family_permission(account, str(f_uuid), "family.update")
 
     new_doc = ClanDocument(
         clan_id=f_uuid,
@@ -111,6 +111,7 @@ async def delete_clan_document(
 ):
     """Xóa tư liệu lưu trữ."""
     f_uuid = _family_uuid(family_id)
+    await AccessService(db).require_family_permission(account, str(f_uuid), "family.update")
 
     try:
         doc_uuid = uuid.UUID(document_id)

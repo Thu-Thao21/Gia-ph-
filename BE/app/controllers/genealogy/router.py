@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.controllers.genealogy.controller import GenealogyController
+from app.services.auth_access.access_service import AccessService
 from app.db.postgres import get_db
 from app.dependencies.auth import get_current_account
 from app.models.postgres import Account
@@ -231,6 +232,7 @@ async def list_branches(
 ):
     from sqlalchemy import select
     from app.models.genealogy.entities import FamilyBranch
+    await AccessService(db).require_family_permission(account, family_id, "branch.view")
     try:
         f_uuid = uuid.UUID(family_id)
         stmt = select(FamilyBranch).where(
@@ -261,6 +263,7 @@ async def create_branch(
     account: Account = Depends(get_current_account),
 ):
     from app.models.genealogy.entities import FamilyBranch
+    await AccessService(db).require_family_permission(account, family_id, "branch.manage")
     f_uuid = uuid.UUID(family_id)
     new_b = FamilyBranch(
         family_id=f_uuid,
@@ -291,6 +294,7 @@ async def update_branch(
 ):
     from sqlalchemy import select
     from app.models.genealogy.entities import FamilyBranch
+    await AccessService(db).require_family_permission(account, family_id, "branch.manage")
     b_uuid = uuid.UUID(branch_id)
     f_uuid = uuid.UUID(family_id)
     stmt = select(FamilyBranch).where(FamilyBranch.id == b_uuid, FamilyBranch.family_id == f_uuid)
@@ -324,6 +328,7 @@ async def delete_branch(
 ):
     from sqlalchemy import select
     from app.models.genealogy.entities import FamilyBranch
+    await AccessService(db).require_family_permission(account, family_id, "branch.manage")
     b_uuid = uuid.UUID(branch_id)
     f_uuid = uuid.UUID(family_id)
     stmt = select(FamilyBranch).where(FamilyBranch.id == b_uuid, FamilyBranch.family_id == f_uuid)
@@ -356,6 +361,7 @@ async def list_clan_audit_logs(
     from app.models.genealogy.entities import Person, FamilyBranch
     from app.models.family.entities import Clan
 
+    await AccessService(db).require_family_permission(account, family_id, "family.update")
     try:
         f_uuid = uuid.UUID(family_id)
         stmt = (
@@ -463,6 +469,7 @@ async def create_clan_audit_log(
 ):
     from app.models.user_access.entities import AuditLog, User
     from sqlalchemy import select
+    await AccessService(db).require_family_permission(account, family_id, "family.update")
     try:
         f_uuid = uuid.UUID(family_id)
         u_res = await db.execute(select(User).where(User.account_id == account.account_id))

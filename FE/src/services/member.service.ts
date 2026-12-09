@@ -58,9 +58,7 @@ export async function fetchMembers(params?: {
       return result;
     } catch (err) {
       console.error('API fetchMembers error:', err);
-      const stale = getCached<MemberListResponse>(cacheKey);
-      if (stale) return stale.data;
-      return { items: [], total: 0, page: 1, limit, totalPages: 0 };
+      throw err;
     }
   });
 }

@@ -327,8 +327,8 @@ export const AdminFamiliesMgmt: React.FC<AdminFamiliesMgmtProps> = ({ onViewTree
                         <i className="family-status-dot" /> Đang hoạt động
                       </span>
                     </div>
-                    <span className="family-id-subtext">
-                      Mã hệ thống: <code>#{fam.id.length > 20 ? fam.id.slice(0, 18) + '...' : fam.id}</code>
+                    <span className="family-id-subtext" title={fam.id}>
+                      Mã hệ thống: <code>#{fam.id.slice(0, 8)}</code>
                     </span>
                   </div>
                 </div>
@@ -496,8 +496,8 @@ export const AdminFamiliesMgmt: React.FC<AdminFamiliesMgmtProps> = ({ onViewTree
                         <span className="family-status-pill">
                           <i className="family-status-dot" /> Đang hoạt động
                         </span>
-                        <span className="fam-id-pill">
-                          ID: #{selectedFamily.id.slice(0, 12)}...
+                        <span className="fam-id-pill" title={selectedFamily.id}>
+                          ID: #{selectedFamily.id.slice(0, 8)}
                         </span>
                       </div>
                     </div>

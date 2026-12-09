@@ -84,13 +84,19 @@ async def list_members(
                         max_gen = anchor_gen + 1
                         stmt = stmt.where(Person.generation >= min_gen, Person.generation <= max_gen)
 
-    if search and isinstance(search, str) and search.strip():
-        s = f"%{search.strip()}%"
-        stmt = stmt.where(Person.full_name.ilike(s))
-
     stmt = stmt.order_by(Person.generation, Person.full_name)
     res = await db.execute(stmt)
     persons = res.scalars().all()
+
+    if search and isinstance(search, str) and search.strip():
+        import unicodedata
+
+        def _fold_vi(val: str) -> str:
+            nfd = unicodedata.normalize("NFD", val.lower().replace("đ", "d"))
+            return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
+
+        needle = _fold_vi(search.strip())
+        persons = [p for p in persons if needle in _fold_vi(p.full_name or "")]
 
     if not persons:
         return {"items": [], "total": 0, "page": page, "limit": limit, "totalPages": 0}

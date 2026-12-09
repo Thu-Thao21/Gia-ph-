@@ -748,7 +748,7 @@ button:disabled,
 .shared-table-container {
   background: #ffffff !important;
   border-radius: 16px !important;
-  border: 1.5px solid #111827 !important;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
   overflow: hidden !important;
 }
@@ -764,7 +764,7 @@ button:disabled,
   color: #111827 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.05em !important;
-  border-bottom: 1.5px solid #111827 !important;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .clan-table td,
@@ -835,7 +835,7 @@ button:disabled,
 .memorial-kpis > *,
 .quality-kpi-grid > *,
 .audit-kpi-grid > * {
-  border: 1.5px solid #111827 !important;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
 }
 
@@ -851,7 +851,7 @@ button:disabled,
 .feature-field select,
 .feature-field textarea,
 .feature-button.secondary {
-  border: 1.5px solid #111827 !important;
+  border: 1px solid #e2e8f0;
 }
 
 /* Hero Banners: viền đen + icon Trống Đồng Lạc Việt chìm tinh tế ở góc phải */

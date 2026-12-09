@@ -18,6 +18,8 @@ services:
       DEBUG: "false"
     ports:
       - "8001:8001"
+    volumes:
+      - backend-uploads:/app/uploads
 
   frontend:
     build:
@@ -49,3 +51,4 @@ services:
 
 volumes:
   postgres-data:
+  backend-uploads:

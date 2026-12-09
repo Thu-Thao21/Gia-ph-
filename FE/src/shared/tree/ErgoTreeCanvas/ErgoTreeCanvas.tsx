@@ -8,6 +8,8 @@ import { useIsMobile, useIsTouchDevice } from '../../../hooks/useIsMobile';
 import { useTreeTouchGestures } from './useTreeTouchGestures';
 import { MobileTreeControls } from './MobileTreeControls';
 import './ErgoTreeCanvas.css';
+import goldenDragonImg from '../../../assets/golden_dragon.jpg';
+import imperialScrollImg from '../../../assets/imperial_scroll.jpg';
 
 export const CARD_WIDTH = 140;
 export const CARD_HEIGHT = 172;
@@ -33,6 +35,7 @@ export interface ErgoTreeCanvasProps {
   ) => void;
   onViewBurial?: (node: ErgoTreeNode) => void;
   chartConfig?: GenealogyChartConfig;
+  clanName?: string;
   expandTrigger?: { action: 'expand_all' | 'collapse_all'; timestamp: number } | null;
 }
 
@@ -52,6 +55,7 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
   onRequestLineageAccess,
   onViewBurial,
   chartConfig,
+  clanName,
   expandTrigger,
 }) => {
   // Set of explicitly expanded node IDs (all expanded by default in clan mode)
@@ -257,10 +261,10 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
     }
     const layoutDirection = chartConfig?.direction || direction;
     const layoutOptions = {
-      siblingGap: chartConfig?.siblingSpacing,
-      rowGap: chartConfig?.generationSpacing,
+      siblingGap: chartConfig?.siblingSpacing ?? 10,
+      rowGap: chartConfig?.generationSpacing ?? 235,
       showSpouse: chartConfig?.showSpouses !== false,
-      zigzagCompact: chartConfig?.zigzagCompact,
+      zigzagCompact: true,
       maxGeneration: chartConfig?.maxGenerations,
     };
     return calculateTreeLayout(nodes, expandedIds, layoutDirection, layoutOptions);
@@ -731,7 +735,7 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
   useLayoutEffect(() => {
     if (!viewportRef.current) return;
     if (nodes.length === 0 && (!isBilateralMode || !bilateralLayout)) return;
-    if (isInitialCenteredRef.current) return;
+    // Auto-fit mỗi khi dữ liệu cây hoặc chế độ xem thay đổi
 
     const performAutoFit = () => {
       const vp = viewportRef.current;
@@ -745,18 +749,23 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
       const height = isBilateralMode && bilateralLayout ? bilateralLayout.canvasHeight : clanLayout.totalHeight;
 
       if (width > 0 && height > 0 && onZoomChange) {
-        // Khoảng đệm an toàn để toàn bộ cây nằm gọn trong khung nhìn, không chạm mép
-        const paddingX = 80; // 40px mỗi bên trái/phải
-        const paddingY = 60; // 30px trên/dưới
+        // Khoảng đệm an toàn để toàn bộ cây nằm gọn trong khung phông bạt, không chạm câu đối & tiêu đề
+        const paddingX = 140; // 70px mỗi bên trái/phải
+        const paddingY = 160; // chừa khoảng trống cho cuốn thư tiêu đề trên & viền dưới
         const availW = Math.max(100, vW - paddingX);
         const availH = Math.max(100, vH - paddingY);
 
         const scaleX = availW / width;
         const scaleY = availH / height;
 
-        // Auto-Fit: Co toàn bộ cây phả hệ vừa trọn vẹn cả chiều ngang lẫn chiều dọc trên khung
-        // Cực đại 1.0 (100%) để không phóng đại các cây nhỏ; tối thiểu 0.04 để bao quát được toàn bộ đại tộc lớn
-        const fitScale = Math.min(1.0, Math.max(0.04, Math.min(scaleX, scaleY)));
+        // Auto-Fit: Co vừa toàn bộ cây vào khung nhìn cho cây nhỏ/vừa; với cây quá lớn, giữ mức tối thiểu 0.38 (38%)
+        // để tên thành viên vẫn đọc được và người dùng có thể kéo/cuộn khám phá từng nhánh.
+        const rawFit = Math.min(1.0, Math.max(0.04, Math.min(scaleX, scaleY)));
+        const countNodes = (list: ErgoTreeNode[]): number =>
+          list.reduce((acc, n) => acc + 1 + (n.children ? countNodes(n.children) : 0), 0);
+        const visibleCount = countNodes(nodes);
+        const isSmallFocus = visibleCount > 0 && visibleCount <= 45;
+        const fitScale = rawFit;
         const roundedFit = Math.round(fitScale * 100) / 100;
 
         onZoomChange(roundedFit);
@@ -769,8 +778,8 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
             const maxScrollY = viewportRef.current.scrollHeight - viewportRef.current.clientHeight;
             viewportRef.current.scrollTo({
               left: Math.max(0, maxScrollX / 2),
-              top: Math.max(0, maxScrollY / 2),
-              behavior: 'smooth',
+              top: 0,
+              behavior: 'auto',
             });
           }
         });
@@ -778,8 +787,7 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
     };
 
     performAutoFit();
-    const timer = setTimeout(performAutoFit, 100);
-    return () => clearTimeout(timer);
+    return undefined;
   }, [nodes, isBilateralMode, direction, clanLayout.totalWidth, clanLayout.totalHeight, bilateralLayout, onZoomChange]);
 
   const handleNodeClick = (e: React.MouseEvent, node: ErgoTreeNode) => {
@@ -891,7 +899,8 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
             height: 'max-content',
             display: 'flex',
             justifyContent: 'center',
-            alignItems: 'flex-start',
+            alignItems: 'center',
+            paddingTop: '125px',
             padding: '30px 40px',
             boxSizing: 'border-box',
             position: 'relative',
@@ -917,8 +926,13 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
                 left: 0,
                 width: `${totalCanvasWidth}px`,
                 height: `${totalCanvasHeight}px`,
-                transform: `scale(${zoomScale})`,
+                transform: Math.abs(zoomScale - 1) < 0.005 ? 'none' : `scale(${zoomScale})`,
                 transformOrigin: 'top left',
+                transition: isDraggingRef.current ? 'none' : 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
+                marginTop: '56px',
+                WebkitFontSmoothing: 'antialiased',
+                filter: 'contrast(1.04)',
+                textRendering: 'geometricPrecision',
               }}
             >
               {/* ========================================================================= */}
@@ -945,11 +959,17 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
                   >
                     <div style={{ fontSize: '11px', fontWeight: 700, color: '#2563eb', letterSpacing: '0.6px', textTransform: 'uppercase' }}>
                       Dòng họ của bạn (Nội tộc)
-                    </div>
+                
+
+    </div>
                     <div style={{ fontSize: '16px', fontWeight: 800, color: '#1e3a8a', marginTop: '2px' }}>
                       {bilateralLayout.natalClan?.name?.toUpperCase() || 'DÒNG HỌ DƯƠNG'}
-                    </div>
-                  </div>
+                
+
+    </div>
+              
+
+    </div>
 
                   {bilateralLayout.spouseClan && bilateralLayout.spouseNode && (
                     <div
@@ -970,11 +990,17 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
                     >
                       <div style={{ fontSize: '11px', fontWeight: 700, color: '#7c3aed', letterSpacing: '0.6px', textTransform: 'uppercase' }}>
                         Dòng họ bên phối ngẫu (Thông gia)
-                      </div>
+                  
+
+    </div>
                       <div style={{ fontSize: '16px', fontWeight: 800, color: '#5b21b6', marginTop: '2px' }}>
                         {bilateralLayout.spouseClan?.name?.toUpperCase()} [4 ĐỜI CHIA SẺ]
-                      </div>
-                    </div>
+                  
+
+    </div>
+                
+
+    </div>
                   )}
 
                   {/* 2. SVG Connectors Layer */}
@@ -1492,6 +1518,7 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
+            paddingTop: '125px',
                             gap: '4px',
                           }}
                         >
@@ -1710,9 +1737,13 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
                               </button>
                             </>
                           )}
-                        </div>
+                    
+
+    </div>
                       )}
-                    </div>
+                
+
+    </div>
                   ))}
                 </>
               ) : (
@@ -1852,93 +1883,6 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
                     })}
                   </svg>
 
-                  {/* Tiêu đề Cuốn thư Hoàng gia khi bật tùy chọn */}
-                  {chartConfig && (chartConfig.showClanHeader ?? Boolean(chartConfig.chartTitle)) && (
-                    <div
-                      className="tree-canvas-imperial-header"
-                      style={{
-                        position: 'absolute',
-                        top: '10px',
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        background: 'linear-gradient(135deg, #7c2d12, #b45309, #d97706, #7c2d12)',
-                        color: '#ffffff',
-                        padding: '10px 32px',
-                        borderRadius: '24px',
-                        border: '2px solid #fef08a',
-                        boxShadow: '0 6px 20px rgba(180, 83, 9, 0.35)',
-                        textAlign: 'center',
-                        zIndex: 10,
-                        userSelect: 'none',
-                      }}
-                    >
-                      <div style={{ fontSize: '18px', fontWeight: 900, letterSpacing: '2px', color: '#fef08a', textTransform: 'uppercase' }}>
-                        {chartConfig.chartTitle || 'PHẢ ĐỒ ĐẠI TỘC'}
-                      </div>
-                      {(chartConfig.founderTitle || chartConfig.progenitorTitle) && (
-                        <div style={{ fontSize: '11px', fontWeight: 600, color: '#fef9c3', marginTop: '2px' }}>
-                          {chartConfig.founderTitle || chartConfig.progenitorTitle}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Câu đối hai bên khi bật tùy chọn */}
-                  {chartConfig?.showCouplets && (
-                    <>
-                      <div
-                        className="tree-canvas-couplet-banner left"
-                        style={{
-                          position: 'absolute',
-                          left: '20px',
-                          top: '120px',
-                          width: '42px',
-                          padding: '16px 6px',
-                          background: 'linear-gradient(180deg, #991b1b, #7f1d1d)',
-                          border: '2px solid #d97706',
-                          borderRadius: '8px',
-                          boxShadow: '0 8px 24px rgba(153, 27, 27, 0.25)',
-                          color: '#fef08a',
-                          fontWeight: 800,
-                          fontSize: '14px',
-                          lineHeight: '1.6',
-                          writingMode: 'vertical-rl',
-                          textAlign: 'center',
-                          letterSpacing: '4px',
-                          zIndex: 10,
-                          userSelect: 'none',
-                        }}
-                      >
-                        {chartConfig.coupletLeft || 'TỔ TIÊN CÔNG ĐỨC MUÔN ĐỜI THỊNH'}
-                      </div>
-                      <div
-                        className="tree-canvas-couplet-banner right"
-                        style={{
-                          position: 'absolute',
-                          right: '20px',
-                          top: '120px',
-                          width: '42px',
-                          padding: '16px 6px',
-                          background: 'linear-gradient(180deg, #991b1b, #7f1d1d)',
-                          border: '2px solid #d97706',
-                          borderRadius: '8px',
-                          boxShadow: '0 8px 24px rgba(153, 27, 27, 0.25)',
-                          color: '#fef08a',
-                          fontWeight: 800,
-                          fontSize: '14px',
-                          lineHeight: '1.6',
-                          writingMode: 'vertical-rl',
-                          textAlign: 'center',
-                          letterSpacing: '4px',
-                          zIndex: 10,
-                          userSelect: 'none',
-                        }}
-                      >
-                        {chartConfig.coupletRight || 'CON CHÁU THẢO HIỀN VẠN THUỞ XUÂN'}
-                      </div>
-                    </>
-                  )}
-
                   {/* Main Clan Flat Layout Units */}
                   {clanLayout.flatUnits.map((unit) => (
                     <div
@@ -1970,16 +1914,319 @@ export const ErgoTreeCanvas: React.FC<ErgoTreeCanvasProps> = ({
                         onViewBurial={onViewBurial}
                         chartConfig={chartConfig}
                       />
-                    </div>
+                
+
+    </div>
                   ))}
                 </>
               )}
-            </div>
-          </div>
-        </div>
-      </div>
+        
 
     </div>
+      
+
+    </div>
+    
+
+    </div>
+  
+
+    </div>
+
+      {/* Khung viền chữ Triện truyền thống bao quanh phả đồ */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: '6px',
+          border: '3px solid #92400e',
+          outline: '2px solid #d97706',
+          outlineOffset: '-7px',
+          borderRadius: '8px',
+          pointerEvents: 'none',
+          zIndex: 12,
+        }}
+      />
+
+      {/* Hai mái đình cổ truyền ở hai góc trên hướng vào trung tâm */}
+      <svg
+        width="135"
+        height="85"
+        viewBox="0 0 140 90"
+        style={{ position: 'absolute', top: '6px', left: '6px', pointerEvents: 'none', zIndex: 14 }}
+      >
+        <path d="M0 0 L130 0 C105 18, 92 34, 86 48 L0 26 Z" fill="#7c2d12" />
+        <path d="M0 4 L120 4 C98 20, 88 32, 82 44 L0 24 Z" fill="#b45309" />
+        <path d="M82 44 Q98 40 108 28 Q102 44 84 50 Z" fill="#f59e0b" />
+        <line x1="12" y1="6" x2="78" y2="42" stroke="#fef08a" strokeWidth="1.5" opacity="0.6" />
+        <line x1="36" y1="6" x2="88" y2="36" stroke="#fef08a" strokeWidth="1.5" opacity="0.6" />
+        <line x1="60" y1="6" x2="98" y2="28" stroke="#fef08a" strokeWidth="1.5" opacity="0.6" />
+        <circle cx="98" cy="48" r="3" fill="#d97706" />
+        <path d="M95 51 L101 51 L103 60 L93 60 Z" fill="#92400e" />
+      </svg>
+      <svg
+        width="135"
+        height="85"
+        viewBox="0 0 140 90"
+        style={{ position: 'absolute', top: '6px', right: '6px', transform: 'scaleX(-1)', pointerEvents: 'none', zIndex: 14 }}
+      >
+        <path d="M0 0 L130 0 C105 18, 92 34, 86 48 L0 26 Z" fill="#7c2d12" />
+        <path d="M0 4 L120 4 C98 20, 88 32, 82 44 L0 24 Z" fill="#b45309" />
+        <path d="M82 44 Q98 40 108 28 Q102 44 84 50 Z" fill="#f59e0b" />
+        <line x1="12" y1="6" x2="78" y2="42" stroke="#fef08a" strokeWidth="1.5" opacity="0.6" />
+        <line x1="36" y1="6" x2="88" y2="36" stroke="#fef08a" strokeWidth="1.5" opacity="0.6" />
+        <line x1="60" y1="6" x2="98" y2="28" stroke="#fef08a" strokeWidth="1.5" opacity="0.6" />
+        <circle cx="98" cy="48" r="3" fill="#d97706" />
+        <path d="M95 51 L101 51 L103 60 L93 60 Z" fill="#92400e" />
+      </svg>
+
+      {/* Hai con rồng vàng đối xứng hai bên tiêu đề */}
+      <img
+        src={goldenDragonImg}
+        alt="Rồng vàng trái"
+        style={{
+          position: 'absolute',
+          top: '14px',
+          left: 'calc(50% - 335px)',
+          width: '105px',
+          height: 'auto',
+          pointerEvents: 'none',
+          zIndex: 16,
+          mixBlendMode: 'multiply',
+        }}
+      />
+      <img
+        src={goldenDragonImg}
+        alt="Rồng vàng phải"
+        style={{
+          position: 'absolute',
+          top: '14px',
+          right: 'calc(50% - 335px)',
+          width: '105px',
+          height: 'auto',
+          transform: 'scaleX(-1)',
+          pointerEvents: 'none',
+          zIndex: 16,
+          mixBlendMode: 'multiply',
+        }}
+      />
+
+      {/* Cụm hoa sen đầy đủ hoa và lá sen ở hai góc dưới */}
+      <svg
+        width="88"
+        height="76"
+        viewBox="0 0 96 84"
+        style={{ position: 'absolute', bottom: '12px', left: '14px', pointerEvents: 'none', zIndex: 13, opacity: 0.9 }}
+      >
+        <ellipse cx="48" cy="68" rx="34" ry="10" fill="#15803d" opacity="0.55" />
+        <ellipse cx="26" cy="58" rx="18" ry="7" fill="#16a34a" opacity="0.65" />
+        <ellipse cx="70" cy="60" rx="16" ry="6" fill="#16a34a" opacity="0.6" />
+        <path d="M48 16 C56 32, 60 44, 48 58 C36 44, 40 32, 48 16 Z" fill="#f472b6" stroke="#be185d" strokeWidth="1.2" />
+        <path d="M30 28 C40 34, 44 44, 42 58 C30 52, 24 40, 30 28 Z" fill="#ec4899" opacity="0.85" />
+        <path d="M66 28 C56 34, 52 44, 54 58 C66 52, 72 40, 66 28 Z" fill="#ec4899" opacity="0.85" />
+        <path d="M20 40 C28 42, 34 50, 36 60 C24 58, 18 50, 20 40 Z" fill="#f9a8d4" opacity="0.8" />
+        <path d="M76 40 C68 42, 62 50, 60 60 C72 58, 78 50, 76 40 Z" fill="#f9a8d4" opacity="0.8" />
+      </svg>
+      <svg
+        width="88"
+        height="76"
+        viewBox="0 0 96 84"
+        style={{ position: 'absolute', bottom: '12px', right: '14px', pointerEvents: 'none', zIndex: 13, opacity: 0.9 }}
+      >
+        <ellipse cx="48" cy="68" rx="34" ry="10" fill="#15803d" opacity="0.55" />
+        <ellipse cx="26" cy="58" rx="18" ry="7" fill="#16a34a" opacity="0.65" />
+        <ellipse cx="70" cy="60" rx="16" ry="6" fill="#16a34a" opacity="0.6" />
+        <path d="M48 16 C56 32, 60 44, 48 58 C36 44, 40 32, 48 16 Z" fill="#f472b6" stroke="#be185d" strokeWidth="1.2" />
+        <path d="M30 28 C40 34, 44 44, 42 58 C30 52, 24 40, 30 28 Z" fill="#ec4899" opacity="0.85" />
+        <path d="M66 28 C56 34, 52 44, 54 58 C66 52, 72 40, 66 28 Z" fill="#ec4899" opacity="0.85" />
+        <path d="M20 40 C28 42, 34 50, 36 60 C24 58, 18 50, 20 40 Z" fill="#f9a8d4" opacity="0.8" />
+        <path d="M76 40 C68 42, 62 50, 60 60 C72 58, 78 50, 76 40 Z" fill="#f9a8d4" opacity="0.8" />
+      </svg>
+
+      {/* Tiêu đề Cuốn thư cổ truyền gắn cố định theo khung phổ */}
+      {chartConfig && (chartConfig.showClanHeader ?? Boolean(chartConfig.chartTitle)) && (
+        <div
+          className="tree-canvas-imperial-header"
+          style={{
+            position: 'absolute',
+            top: '8px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '480px',
+            height: '115px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            zIndex: 15,
+            userSelect: 'none',
+            pointerEvents: 'none',
+          }}
+        >
+          <img
+            src={imperialScrollImg}
+            alt="Cuốn thư gia phả"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'fill',
+              mixBlendMode: 'multiply',
+              pointerEvents: 'none',
+            }}
+          />
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              maxWidth: '230px',
+              fontSize: '11px',
+              fontWeight: 900,
+              lineHeight: '1.25',
+              color: '#7c2d12',
+              textTransform: 'uppercase',
+              textShadow: '0 1px 0 rgba(255,255,255,0.65)',
+              marginTop: '2px',
+            }}
+          >
+            {chartConfig.chartTitle && chartConfig.chartTitle !== 'PHẢ ĐỒ MAI THẾ TỘC'
+              ? chartConfig.chartTitle
+              : clanName
+              ? `PHẢ ĐỒ ${clanName.toUpperCase()}`
+              : 'PHẢ ĐỒ DÒNG HỌ'}
+      
+
+    </div>
+          {(chartConfig.founderTitle || chartConfig.progenitorTitle) &&
+            chartConfig.founderTitle !== 'Khởi tổ: Mai An Tiêm' && (
+            <div style={{ position: 'relative', zIndex: 2, fontSize: '10px', fontWeight: 700, color: '#991b1b', marginTop: '1px' }}>
+              {chartConfig.founderTitle || chartConfig.progenitorTitle}
+        
+
+    </div>
+          )}
+    
+
+    </div>
+      )}
+
+      {chartConfig?.showCouplets && (
+        <>
+          <div
+            className="tree-canvas-couplet-banner left"
+            style={{
+              position: 'absolute',
+              left: '14px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: '62px',
+              padding: '16px 8px',
+              background: 'linear-gradient(180deg, #b91c1c, #7f1d1d)',
+              borderTop: '5px solid #450a0a',
+              borderBottom: '5px solid #450a0a',
+              borderLeft: '2px solid #d97706',
+              borderRight: '2px solid #d97706',
+              borderRadius: '4px',
+              boxShadow: '0 8px 24px rgba(153, 27, 27, 0.28)',
+              color: '#fef08a',
+              fontWeight: 800,
+              fontSize: '11px',
+              lineHeight: '1.85',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+              zIndex: 15,
+              userSelect: 'none',
+              pointerEvents: 'none',
+            }}
+          >
+            {(chartConfig.coupletLeft || 'MỘC XUẤT THIÊN CHI DO HỮU BỒN')
+              .split(/\s+/)
+              .map((word, idx) => (
+                <span key={idx}>{word}</span>
+              ))}
+      
+
+    </div>
+          <div
+            className="tree-canvas-couplet-banner right"
+            style={{
+              position: 'absolute',
+              right: '14px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: '62px',
+              padding: '16px 8px',
+              background: 'linear-gradient(180deg, #b91c1c, #7f1d1d)',
+              borderTop: '5px solid #450a0a',
+              borderBottom: '5px solid #450a0a',
+              borderLeft: '2px solid #d97706',
+              borderRight: '2px solid #d97706',
+              borderRadius: '4px',
+              boxShadow: '0 8px 24px rgba(153, 27, 27, 0.28)',
+              color: '#fef08a',
+              fontWeight: 800,
+              fontSize: '11px',
+              lineHeight: '1.85',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+              zIndex: 15,
+              userSelect: 'none',
+              pointerEvents: 'none',
+            }}
+          >
+            {(chartConfig.coupletRight || 'THỦY LƯU VẠN PHÁI TỔNG ĐỒNG NGUYÊN')
+              .split(/\s+/)
+              .map((word, idx) => (
+                <span key={idx}>{word}</span>
+              ))}
+      
+
+    </div>
+        </>
+      )}
+
+
+
+      {/* Nút Toàn màn hình (Icon) góc trên bên phải phông bạt */}
+      <button
+        type="button"
+        onClick={() => {
+          const el = viewportRef.current?.parentElement || viewportRef.current;
+          if (!el) return;
+          if (!document.fullscreenElement) {
+            el.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        }}
+        title="Toàn màn hình phả đồ"
+        style={{
+          position: 'absolute',
+          top: '16px',
+          right: '16px',
+          width: '36px',
+          height: '36px',
+          borderRadius: '8px',
+          border: '1px solid #d97706',
+          background: 'rgba(255, 251, 235, 0.92)',
+          color: '#7c2d12',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          zIndex: 25,
+          boxShadow: '0 2px 8px rgba(120, 53, 15, 0.15)',
+        }}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+      </button>    </div>
 
     {isMobile && (
       <MobileTreeControls

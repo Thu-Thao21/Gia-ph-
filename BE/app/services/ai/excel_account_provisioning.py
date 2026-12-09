@@ -142,7 +142,9 @@ async def provision_accounts_for_imported_persons(
     clan_slug = _to_ascii_slug(clan_code)[:16]
 
     member_role_id = (
-        await db.execute(select(Role.role_id).where(Role.code == "member"))
+        await db.execute(
+            select(Role.role_id).where(func.lower(Role.code).in_(["member", "family_member", "user"]))
+        )
     ).scalar_one_or_none()
     if member_role_id is None:
         raise ValueError("Không tìm thấy vai trò 'member' trong hệ thống phân quyền.")

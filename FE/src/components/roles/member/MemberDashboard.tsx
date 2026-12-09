@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import './MemberDashboard.css';
 import { PersonalizedOverview } from '../../dashboard/PersonalizedOverview';
+import { ClanCalendarWidget } from '../../dashboard/ClanCalendarWidget';
 import { UpcomingEventsWidget } from '../../dashboard/UpcomingEventsWidget';
 import { RecentActivitiesWidget } from '../../dashboard/RecentActivitiesWidget';
 import { ClanLeaderDashboardSection } from '../../dashboard/ClanLeaderDashboardSection/ClanLeaderDashboardSection';
@@ -54,9 +55,11 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
   const [totalMembers, setTotalMembers] = useState<number>(0);
   const [linkedFamiliesCount, setLinkedFamiliesCount] = useState<number>(0);
   const [membersList, setMembersList] = useState<any[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     setFamilyBranch(effectiveClanName);
+    setLoadError(null);
 
     if (!effectiveClanId || !hasClan) {
       setMembersList([]);
@@ -107,6 +110,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
           setMembersList([]);
           setTotalMembers(0);
           setGenerationLevel('Đời thứ --');
+          setLoadError('Không thể tải dữ liệu thành viên dòng họ từ máy chủ. Vui lòng thử lại.');
         }
       });
 
@@ -149,6 +153,23 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
 
   return (
     <>
+      {loadError && (
+        <div
+          role="alert"
+          style={{
+            marginBottom: '12px',
+            padding: '12px 16px',
+            borderRadius: '8px',
+            backgroundColor: '#fef2f2',
+            border: '1px solid #fecaca',
+            color: '#991b1b',
+            fontSize: '14px',
+            fontWeight: 500,
+          }}
+        >
+          {loadError}
+        </div>
+      )}
       <PersonalizedOverview
         userName={userName}
         userRole={effectiveRole}
@@ -158,6 +179,12 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         linkedFamiliesCount={linkedFamiliesCount}
         lineageType={activeMembership?.lineage_type}
         hasClan={hasClan}
+      />
+
+      <ClanCalendarWidget
+        clanId={effectiveClanId}
+        clanName={familyBranch}
+        membersList={membersList}
       />
 
       {/* Khối Thống Kê & Sơ Đồ Cột Chuyên Sâu Cho Trưởng Tộc / Quản Trị Viên */}

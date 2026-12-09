@@ -162,6 +162,7 @@ async def list_clan_announcements(
 ):
     """Danh sách các thông báo hoạt động & sự kiện của dòng họ."""
     f_uuid = _family_uuid(family_id)
+    await AccessService(db).require_family_permission(account, str(f_uuid), "family.view")
 
     clan_res = await db.execute(select(Clan).where(Clan.clan_id == f_uuid))
     clan = clan_res.scalar_one_or_none()

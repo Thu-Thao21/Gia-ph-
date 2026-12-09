@@ -6,6 +6,7 @@ import { buildErgoTreeFromDB } from '../../../services/tree.service';
 import type { Family, Member } from '../../../types/member';
 import type { ErgoTreeNode, TreeContextMenuState } from '../../../types/tree';
 import { ErgoTreeCanvas } from '../ErgoTreeCanvas';
+import TraditionalGenealogyCanvas from '../TraditionalGenealogyCanvas';
 import { TreeContextMenu } from '../TreeContextMenu';
 import { TreeNodeSummarySheet } from '../TreeNodeSummarySheet';
 import { useIsMobile } from '../../../hooks/useIsMobile';
@@ -46,7 +47,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
   const effectiveFamilyId = familyId || activeClanId || account?.clan_id || account?.memberships?.[0]?.clan_id;
 
   // Xác định quyền quản lý cây DỰA TRÊN CHÍNH DÒNG HỌ ĐANG XEM, không dùng vai trò của dòng họ khác:
-  const currentMembership = availableClans.find((c) => c.clan_id === (effectiveFamilyId)) 
+  const currentMembership = availableClans.find((c) => c.clan_id === (effectiveFamilyId))
     || (activeClanId === effectiveFamilyId ? activeMembership : null);
   const clanRoles = currentMembership?.roles || [];
   const isClanAdmin = clanRoles.includes('BUSINESS_OWNER');
@@ -150,6 +151,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
   );
   const [zoomScale, setZoomScale] = useState<number>(1.0);
   const [loading, setLoading] = useState<boolean>(true);
+  const [treeError, setTreeError] = useState<string | null>(null);
   const [dualLineagePersonId, setDualLineagePersonId] = useState<string | null>(null);
 
   // Tải thông tin mạng lưới liên họ cá nhân (Ego Network)
@@ -215,6 +217,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
   const [selectedBranch, setSelectedBranch] = useState<string | undefined>(undefined);
   const [selectedGeneration, setSelectedGeneration] = useState<number | undefined>(undefined);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [isToolbarCompact, setIsToolbarCompact] = useState<boolean>(true);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   const toggleFullscreen = () => {
@@ -298,14 +301,12 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
 
       const targetId = effectiveFamilyId || selectedFamilyId;
       const targetFam = allowedFams.find((f) => String(f.id).toLowerCase() === String(targetId).toLowerCase());
-      if (targetFam && (targetFam.memberCount ?? 0) > 0) {
+      if (targetFam) {
         setSelectedFamilyId(targetFam.id);
-      } else {
-        // Tự động ưu tiên chọn dòng họ có dữ liệu thành viên (> 0 người) trước, tránh mở nhầm dòng họ liên kết chưa có dữ liệu
-        const populatedFam = allowedFams.find((f) => (f.memberCount ?? 0) > 0) || allowedFams[0];
-        if (populatedFam) {
-          setSelectedFamilyId(populatedFam.id);
-        }
+      } else if (targetId) {
+        setSelectedFamilyId(targetId);
+      } else if (allowedFams[0]) {
+        setSelectedFamilyId(allowedFams[0].id);
       }
     });
   }, [effectiveFamilyId, isAdmin, availableClans]);
@@ -346,8 +347,9 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
     if (isDifferentFamily || treeNodes.length === 0) {
       setLoading(true);
     }
+    setTreeError(null);
 
-// myPersonId is defined at component level
+    // myPersonId is defined at component level
     const myUserId = account?.id || (account as any)?.user_id;
 
     buildErgoTreeFromDB(selectedFamilyId, focusMemberId, cached, myPersonId, myUserId)
@@ -357,12 +359,16 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
           allMembersCacheRef.current = mems;
           setTreeNodes(rootNodes);
           setAllMembers(mems);
+          setTreeError(null);
           setLoading(false);
         }
       })
       .catch((err) => {
         if (!isCancelled) {
           console.error('[TreeLayout] Focus view tree loading error:', err);
+          setTreeNodes([]);
+          setAllMembers([]);
+          setTreeError('Không thể tải dữ liệu cây gia phả từ máy chủ. Vui lòng thử lại.');
           setLoading(false);
         }
       });
@@ -420,10 +426,8 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
 
       if (focusMemberId === node.id) {
         setFocusMemberId(undefined);
-        setZoomScale(1.0);
       } else {
         setFocusMemberId(node.id);
-        setZoomScale(1.15);
       }
     }
 
@@ -462,9 +466,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
     // Ấn lần đầu là chọn làm người trung tâm, ấn lần 2 thì thoát khỏi người trung tâm
     if (isCurrentlyFocused) {
       setFocusMemberId(undefined);
-      setZoomScale(1.0);
     } else {
-      setZoomScale(1.15);
       setFocusMemberId(node.id);
     }
     setContextMenu((prev) => ({ ...prev, isOpen: false }));
@@ -620,7 +622,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
     if (myNatalClanId) {
       setSelectedFamilyId(myNatalClanId);
       allMembersCacheRef.current = [];
-  // myPersonId is defined at component level
+      // myPersonId is defined at component level
       setFocusMemberId(myPersonId || undefined);
       setSelectedBranch(undefined);
       setSelectedGeneration(undefined);
@@ -631,13 +633,13 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
   const displayedTreeNodes = focusMemberId
     ? treeNodes
     : (selectedBranch || selectedGeneration !== undefined)
-    ? treeNodes.map(filterNodeRecursive).filter((n): n is ErgoTreeNode => n !== null)
-    : treeNodes;
+      ? treeNodes.map(filterNodeRecursive).filter((n): n is ErgoTreeNode => n !== null)
+      : treeNodes;
 
   return (
     <div className={`tree-page-layout ${isFullscreen ? 'is-fullscreen' : ''}`} ref={containerRef}>
       {/* Top Controls Toolbar */}
-      <div className="tree-toolbar-card">
+      <div className="tree-toolbar-card" style={isToolbarCompact ? { padding: '8px 14px' } : undefined}>
         <div className="tree-toolbar-header-info">
           <div className="tree-toolbar-title-row">
             <h2 className="tree-toolbar-title">
@@ -653,264 +655,313 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
                   Nhánh 4 đời bên {spouseRelationLabel}
                 </span>
               )}
-            </div>
-          </div>
-          <div className="tree-toolbar-subtitle-row tree-toolbar-subtitle-row-flex">
-            <p className="tree-toolbar-subtitle tree-toolbar-subtitle-no-margin">
-              {expandedInLawPersonId && myNetworkData?.hasCrossClanLink
-                ? `Đang lấy bạn (${account?.display_name || 'Ego'}) làm trung tâm: Vẫn giữ nguyên toàn bộ nhánh nội tộc và mở rộng nhánh gia phả bên chồng (${myNetworkData.spouseClan?.name || 'Mai Thế Tộc'}) ngay tại node phối ngẫu trong cùng một canvas.`
-                : isViewingInLaw
-                ? `Đang khám phá cây gia phả bên ${spouseRelationLabel}: ${currentClanObj?.name || 'Gia tộc liên kết'} (Phạm vi 4 thế hệ chia sẻ).`
-                : focusMemberId
-                ? `Đang lấy ${allMembers.find((m) => m.id === focusMemberId)?.fullName || 'thành viên'} làm trung tâm: Hiển thị phả hệ 4 thế hệ.`
-                : selectedBranch || selectedGeneration !== undefined
-                ? 'Đang áp dụng bộ lọc chi nhánh và thế hệ gia phả.'
-                : 'Hiển thị sơ đồ trực hệ đa thế hệ. Nhấp vào bất kỳ ai trên cây để lấy làm trung tâm hiện 4 đời.'}
-            </p>
-            {focusMemberId && (
+              {focusMemberId && isToolbarCompact && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFocusMemberId(undefined);
+                    setZoomScale(1.0);
+                  }}
+                  style={{
+                    background: '#dc2626',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '999px',
+                    padding: '3px 10px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                  title="Bấm để quay về xem toàn bộ cây gia phả"
+                >
+                  ✕ Thoát 4 đời
+                </button>
+              )}
               <button
                 type="button"
-                className="tree-btn-reset-focus"
-                onClick={() => {
-                  setFocusMemberId(undefined);
-                  setZoomScale(1.0);
-                }}
-                title="Bấm để quay về xem toàn bộ cây gia phả"
+                onClick={() => setIsToolbarCompact((v) => !v)}
                 style={{
-                  background: '#2563eb',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '6px',
-                  padding: '4px 10px',
+                  background: isToolbarCompact ? '#2563eb' : '#f1f5f9',
+                  color: isToolbarCompact ? '#ffffff' : '#334155',
+                  border: isToolbarCompact ? '1px solid #2563eb' : '1px solid #cbd5e1',
+                  borderRadius: '999px',
+                  padding: '3px 12px',
                   fontSize: '12px',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  whiteSpace: 'nowrap',
                 }}
+                title={isToolbarCompact ? 'Mở thanh bộ lọc & điều khiển cây' : 'Thu gọn thanh công cụ để xem cây rộng hơn'}
               >
-                ✕ Thoát chế độ 4 đời (Xem toàn bộ cây)
+                {isToolbarCompact ? '▼ Hiện menu điều khiển' : '▲ Thu gọn menu'}
               </button>
-            )}
+            </div>
           </div>
+          {!isToolbarCompact && (
+            <div className="tree-toolbar-subtitle-row tree-toolbar-subtitle-row-flex">
+              <p className="tree-toolbar-subtitle tree-toolbar-subtitle-no-margin">
+                {expandedInLawPersonId && myNetworkData?.hasCrossClanLink
+                  ? `Đang lấy bạn (${account?.display_name || 'Ego'}) làm trung tâm: Vẫn giữ nguyên toàn bộ nhánh nội tộc và mở rộng nhánh gia phả bên chồng (${myNetworkData.spouseClan?.name || 'Mai Thế Tộc'}) ngay tại node phối ngẫu trong cùng một canvas.`
+                  : isViewingInLaw
+                    ? `Đang khám phá cây gia phả bên ${spouseRelationLabel}: ${currentClanObj?.name || 'Gia tộc liên kết'} (Phạm vi 4 thế hệ chia sẻ).`
+                    : focusMemberId
+                      ? `Đang lấy ${allMembers.find((m) => m.id === focusMemberId)?.fullName || 'thành viên'} làm trung tâm: Hiển thị phả hệ 4 thế hệ.`
+                      : selectedBranch || selectedGeneration !== undefined
+                        ? 'Đang áp dụng bộ lọc chi nhánh và thế hệ gia phả.'
+                        : 'Hiển thị sơ đồ trực hệ đa thế hệ. Nhấp vào bất kỳ ai trên cây để lấy làm trung tâm hiện 4 đời.'}
+              </p>
+              {focusMemberId && (
+                <button
+                  type="button"
+                  className="tree-btn-reset-focus"
+                  onClick={() => {
+                    setFocusMemberId(undefined);
+                    setZoomScale(1.0);
+                  }}
+                  title="Bấm để quay về xem toàn bộ cây gia phả"
+                  style={{
+                    background: '#2563eb',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '6px',
+                    padding: '4px 10px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  ✕ Thoát chế độ 4 đời (Xem toàn bộ cây)
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
-        <div className="tree-toolbar-right">
-          {/* View Scope Toggle: Cây toàn dòng họ vs Lấy tôi làm trung tâm (Ego) */}
-          <div className="tree-view-scope-toggle">
-            <button
-              type="button"
-              className={`tree-scope-btn ${!isBilateralMode ? 'active' : ''}`}
-              onClick={() => {
-                setViewScope('clan');
-                setExpandedInLawPersonId(null);
-                setFocusMemberId(undefined);
-              }}
-              title="Xem sơ đồ cây gia phả toàn dòng họ"
-            >
-              <span>Cây toàn dòng họ</span>
-            </button>
-            {myNetworkData?.hasCrossClanLink && (
+        {!isToolbarCompact && (
+          <div className="tree-toolbar-right">
+            {/* View Scope Toggle: Cây toàn dòng họ vs Lấy tôi làm trung tâm (Ego) */}
+            <div className="tree-view-scope-toggle">
               <button
                 type="button"
-                className={`tree-scope-btn ${isBilateralMode ? 'active' : ''}`}
+                className={`tree-scope-btn ${!isBilateralMode ? 'active' : ''}`}
                 onClick={() => {
-                  const egoId = myPersonId || myNetworkData?.ego?.id;
-                  if (egoId) {
-                    setViewScope('network');
-                    setExpandedInLawPersonId(egoId);
-                    setFocusMemberId(egoId);
-                  }
+                  setViewScope('clan');
+                  setExpandedInLawPersonId(null);
+                  setFocusMemberId(undefined);
                 }}
-                title="Xem sơ đồ gia phả liên họ 4 đời lấy bạn làm trung tâm (Ego)"
+                title="Xem sơ đồ cây gia phả toàn dòng họ"
               >
-                <span>Lấy tôi làm trung tâm (Ego)</span>
-                <span className="tree-scope-badge-dot" />
+                <span>Cây toàn dòng họ</span>
               </button>
+              {myNetworkData?.hasCrossClanLink && (
+                <button
+                  type="button"
+                  className={`tree-scope-btn ${isBilateralMode ? 'active' : ''}`}
+                  onClick={() => {
+                    const egoId = myPersonId || myNetworkData?.ego?.id;
+                    if (egoId) {
+                      setViewScope('network');
+                      setExpandedInLawPersonId(egoId);
+                      setFocusMemberId(egoId);
+                    }
+                  }}
+                  title="Xem sơ đồ gia phả liên họ 4 đời lấy bạn làm trung tâm (Ego)"
+                >
+                  <span>Lấy tôi làm trung tâm (Ego)</span>
+                  <span className="tree-scope-badge-dot" />
+                </button>
+              )}
+            </div>
+
+            {/* Nút Mở Studio Tùy chỉnh Phả đồ & Xuất in */}
+            <button
+              type="button"
+              className="tree-btn-studio-toggle"
+              onClick={() => setIsStudioOpen(true)}
+              title="Mở không gian Tùy chỉnh Phả đồ truyền thống, Đổi màu sắc, Khung nền và Xuất bản in chất lượng cao"
+            >
+              <span>Tùy chỉnh Phả đồ & Xuất in</span>
+            </button>
+
+            {/* Family Dropdown */}
+            <select
+              className="tree-control-select tree-clan-select"
+              value={selectedFamilyId}
+              onChange={(e) => {
+                const newFamId = e.target.value;
+                setSelectedFamilyId(newFamId);
+                allMembersCacheRef.current = [];
+                setFocusMemberId(undefined);
+                setSelectedBranch(undefined);
+                setSelectedGeneration(undefined);
+                setLoading(true);
+                const isDirectClan = availableClans.some(
+                  (c) => String(c.clan_id).toLowerCase() === String(newFamId).toLowerCase()
+                );
+                if (isDirectClan && selectClan) {
+                  selectClan(newFamId);
+                }
+              }}
+              title="Chọn dòng tộc hiển thị cây gia phả"
+            >
+              {families.map((f: any) => {
+                const count = f.memberCount !== undefined
+                  ? f.memberCount
+                  : f.id === selectedFamilyId
+                    ? allMembers.length
+                    : 0;
+
+                const mClan = availableClans.find(
+                  (c) => String(c.clan_id).toLowerCase() === String(f.id).toLowerCase()
+                );
+                const hasMaternal = availableClans.some((c) => c.lineage_type === 'MATERNAL');
+                let lineage = f.lineageType || mClan?.lineage_type;
+                if (!lineage && hasMaternal && availableClans.length > 1) {
+                  lineage = 'PATERNAL';
+                }
+
+                const lineageTag = lineage === 'PATERNAL'
+                  ? ' [Bên nội]'
+                  : lineage === 'MATERNAL'
+                    ? ' [Bên ngoại]'
+                    : lineage === 'IN_LAW'
+                      ? ' [Bên chồng / Thông gia]'
+                      : '';
+
+                return (
+                  <option key={f.id} value={f.id}>
+                    {f.name}{lineageTag} ({count} thành viên)
+                  </option>
+                );
+              })}
+            </select>
+
+            {branches.length > 0 && (
+              <select
+                className="tree-control-select"
+                value={selectedBranch || ''}
+                onChange={(e) => setSelectedBranch(e.target.value || undefined)}
+                title="Lọc hiển thị theo chi nhánh dòng họ"
+              >
+                <option value="">-- Tất cả chi nhánh --</option>
+                {branches.map((b) => (
+                  <option key={b} value={b}>
+                    Chi: {b}
+                  </option>
+                ))}
+              </select>
             )}
-          </div>
 
-          {/* Nút Mở Studio Tùy chỉnh Phả đồ & Xuất in */}
-          <button
-            type="button"
-            className="tree-btn-studio-toggle"
-            onClick={() => setIsStudioOpen(true)}
-            title="Mở không gian Tùy chỉnh Phả đồ truyền thống, Đổi màu sắc, Khung nền và Xuất bản in chất lượng cao"
-          >
-            <span>Tùy chỉnh Phả đồ & Xuất in</span>
-          </button>
-
-          {/* Family Dropdown */}
-          <select
-            className="tree-control-select tree-clan-select"
-            value={selectedFamilyId}
-            onChange={(e) => {
-              const newFamId = e.target.value;
-              setSelectedFamilyId(newFamId);
-              allMembersCacheRef.current = [];
-              setFocusMemberId(undefined);
-              setSelectedBranch(undefined);
-              setSelectedGeneration(undefined);
-              setLoading(true);
-              const isDirectClan = availableClans.some(
-                (c) => String(c.clan_id).toLowerCase() === String(newFamId).toLowerCase()
-              );
-              if (isDirectClan && selectClan) {
-                selectClan(newFamId);
-              }
-            }}
-            title="Chọn dòng tộc hiển thị cây gia phả"
-          >
-            {families.map((f: any) => {
-              const count = f.memberCount !== undefined
-                ? f.memberCount
-                : f.id === selectedFamilyId
-                ? allMembers.length
-                : 0;
-
-              const mClan = availableClans.find(
-                (c) => String(c.clan_id).toLowerCase() === String(f.id).toLowerCase()
-              );
-              const hasMaternal = availableClans.some((c) => c.lineage_type === 'MATERNAL');
-              let lineage = f.lineageType || mClan?.lineage_type;
-              if (!lineage && hasMaternal && availableClans.length > 1) {
-                lineage = 'PATERNAL';
-              }
-
-              const lineageTag = lineage === 'PATERNAL'
-                ? ' [Bên nội]'
-                : lineage === 'MATERNAL'
-                ? ' [Bên ngoại]'
-                : lineage === 'IN_LAW'
-                ? ' [Bên chồng / Thông gia]'
-                : '';
-
-              return (
-                <option key={f.id} value={f.id}>
-                  {f.name}{lineageTag} ({count} thành viên)
-                </option>
-              );
-            })}
-          </select>
-
-          {branches.length > 0 && (
             <select
               className="tree-control-select"
-              value={selectedBranch || ''}
-              onChange={(e) => setSelectedBranch(e.target.value || undefined)}
-              title="Lọc hiển thị theo chi nhánh dòng họ"
+              value={selectedGeneration !== undefined ? String(selectedGeneration) : ''}
+              onChange={(e) =>
+                setSelectedGeneration(e.target.value ? Number(e.target.value) : undefined)
+              }
+              title="Lọc hiển thị theo thế hệ"
             >
-              <option value="">-- Tất cả chi nhánh --</option>
-              {branches.map((b) => (
-                <option key={b} value={b}>
-                  Chi: {b}
+              <option value="">-- Tất cả thế hệ --</option>
+              {Array.from({ length: maxGen }, (_, i) => i + 1).map((g) => (
+                <option key={g} value={g}>
+                  Đời thứ {g}
                 </option>
               ))}
             </select>
-          )}
 
-          <select
-            className="tree-control-select"
-            value={selectedGeneration !== undefined ? String(selectedGeneration) : ''}
-            onChange={(e) =>
-              setSelectedGeneration(e.target.value ? Number(e.target.value) : undefined)
-            }
-            title="Lọc hiển thị theo thế hệ"
-          >
-            <option value="">-- Tất cả thế hệ --</option>
-            {Array.from({ length: maxGen }, (_, i) => i + 1).map((g) => (
-              <option key={g} value={g}>
-                Đời thứ {g}
-              </option>
-            ))}
-          </select>
-
-          <div className="tree-zoom-btn-group">
-            <button
-              className="tree-control-btn expand-all-btn tree-btn-green-sm"
-              onClick={() => setExpandTrigger({ action: 'expand_all', timestamp: Date.now() })}
-              title="Mở rộng tất cả các đời và nhánh trong gia phả"
-            >
-              Mở rộng hết
-            </button>
-            <button
-              className="tree-control-btn collapse-all-btn tree-btn-gray-sm"
-              onClick={() => setExpandTrigger({ action: 'collapse_all', timestamp: Date.now() })}
-              title="Thu gọn các nhánh về các đời trên"
-            >
-              Thu gọn
-            </button>
-            <button
-              className="tree-control-btn"
-              onClick={() => setZoomScale((z) => Math.max(0.1, Math.round((z - 0.15) * 100) / 100))}
-              title="Thu nhỏ (-15%)"
-              style={{ minWidth: '30px', padding: '0 8px', fontWeight: 700 }}
-            >
-              −
-            </button>
-            <button
-              className="tree-control-btn reset tree-zoom-btn-fixed"
-              onClick={() => {
-                const viewport = document.querySelector('.tree-canvas-viewport') as HTMLElement;
-                // Nếu đang ở gần 100% (>= 90%) -> Bấm để thu về vừa vặn toàn bộ khung màn hình (Auto-Fit)
-                // Nếu đang ở chế độ thu nhỏ toàn cảnh (< 90%) -> Bấm để phóng to 100% xem chi tiết
-                if (zoomScale >= 0.90 && viewport) {
-                  const vW = viewport.clientWidth;
-                  const vH = viewport.clientHeight;
-                  const outer = viewport.querySelector('.tree-canvas-scaled-box') as HTMLElement;
-                  const originalW = outer ? parseFloat(outer.style.width) / zoomScale : 2000;
-                  const originalH = outer ? parseFloat(outer.style.height) / zoomScale : 1500;
-                  const fit = Math.min(1.0, Math.max(0.04, Math.min((vW - 80) / originalW, (vH - 60) / originalH)));
-                  const rounded = Math.round(fit * 100) / 100;
-                  setZoomScale(rounded);
-                  setTimeout(() => {
-                    const maxScrollX = viewport.scrollWidth - viewport.clientWidth;
-                    const maxScrollY = viewport.scrollHeight - viewport.clientHeight;
-                    viewport.scrollTo({
-                      left: Math.max(0, maxScrollX / 2),
-                      top: Math.max(0, maxScrollY / 2),
-                      behavior: 'smooth',
-                    });
-                  }, 60);
-                } else {
-                  setZoomScale(1.0);
-                  if (viewport) {
+            <div className="tree-zoom-btn-group">
+              <button
+                className="tree-control-btn expand-all-btn tree-btn-green-sm"
+                onClick={() => setExpandTrigger({ action: 'expand_all', timestamp: Date.now() })}
+                title="Mở rộng tất cả các đời và nhánh trong gia phả"
+              >
+                Mở rộng hết
+              </button>
+              <button
+                className="tree-control-btn collapse-all-btn tree-btn-gray-sm"
+                onClick={() => setExpandTrigger({ action: 'collapse_all', timestamp: Date.now() })}
+                title="Thu gọn các nhánh về các đời trên"
+              >
+                Thu gọn
+              </button>
+              <button
+                className="tree-control-btn"
+                onClick={() => setZoomScale((z) => Math.max(0.1, Math.round((z - 0.15) * 100) / 100))}
+                title="Thu nhỏ (-15%)"
+                style={{ minWidth: '30px', padding: '0 8px', fontWeight: 700 }}
+              >
+                −
+              </button>
+              <button
+                className="tree-control-btn reset tree-zoom-btn-fixed"
+                onClick={() => {
+                  const viewport = document.querySelector('.tree-canvas-viewport') as HTMLElement;
+                  // Nếu đang ở gần 100% (>= 90%) -> Bấm để thu về vừa vặn toàn bộ khung màn hình (Auto-Fit)
+                  // Nếu đang ở chế độ thu nhỏ toàn cảnh (< 90%) -> Bấm để phóng to 100% xem chi tiết
+                  if (zoomScale >= 0.90 && viewport) {
+                    const vW = viewport.clientWidth;
+                    const vH = viewport.clientHeight;
+                    const outer = viewport.querySelector('.tree-canvas-scaled-box') as HTMLElement;
+                    const originalW = outer ? parseFloat(outer.style.width) / zoomScale : 2000;
+                    const originalH = outer ? parseFloat(outer.style.height) / zoomScale : 1500;
+                    const fit = Math.min(1.0, Math.max(0.04, Math.min((vW - 80) / originalW, (vH - 60) / originalH)));
+                    const rounded = Math.round(fit * 100) / 100;
+                    setZoomScale(rounded);
                     setTimeout(() => {
-                      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
-                      viewport.scrollTo({ left: Math.max(0, maxScroll / 2), top: 0, behavior: 'smooth' });
+                      const maxScrollX = viewport.scrollWidth - viewport.clientWidth;
+                      const maxScrollY = viewport.scrollHeight - viewport.clientHeight;
+                      viewport.scrollTo({
+                        left: Math.max(0, maxScrollX / 2),
+                        top: Math.max(0, maxScrollY / 2),
+                        behavior: 'smooth',
+                      });
                     }, 60);
+                  } else {
+                    setZoomScale(1.0);
+                    if (viewport) {
+                      setTimeout(() => {
+                        const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+                        viewport.scrollTo({ left: Math.max(0, maxScroll / 2), top: 0, behavior: 'smooth' });
+                      }, 60);
+                    }
                   }
-                }
-              }}
-              title={zoomScale >= 0.90 ? 'Bấm để thu vừa toàn bộ khung màn hình' : 'Bấm để phóng to 100% xem chi tiết'}
-            >
-              {Math.round(zoomScale * 100)}%
-            </button>
-            <button
-              className="tree-control-btn"
-              onClick={() => setZoomScale((z) => Math.min(2.0, Math.round((z + 0.15) * 100) / 100))}
-              title="Phóng to (+15%)"
-              style={{ minWidth: '30px', padding: '0 8px', fontWeight: 700 }}
-            >
-              +
-            </button>
-            <button
-              className={`tree-control-btn ${isFullscreen ? 'active' : ''}`}
-              onClick={toggleFullscreen}
-              title={isFullscreen ? 'Thoát toàn màn hình' : 'Xem toàn màn hình'}
-            >
-              {isFullscreen ? '✕' : '⛶'}
-            </button>
+                }}
+                title={zoomScale >= 0.90 ? 'Bấm để thu vừa toàn bộ khung màn hình' : 'Bấm để phóng to 100% xem chi tiết'}
+              >
+                {Math.round(zoomScale * 100)}%
+              </button>
+              <button
+                className="tree-control-btn"
+                onClick={() => setZoomScale((z) => Math.min(2.0, Math.round((z + 0.15) * 100) / 100))}
+                title="Phóng to (+15%)"
+                style={{ minWidth: '30px', padding: '0 8px', fontWeight: 700 }}
+              >
+                +
+              </button>
+              <button
+                className={`tree-control-btn ${isFullscreen ? 'active' : ''}`}
+                onClick={toggleFullscreen}
+                title={isFullscreen ? 'Thoát toàn màn hình' : 'Xem toàn màn hình'}
+              >
+                {isFullscreen ? '✕' : '⛶'}
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Canvas Area - Always renders ErgoTreeCanvas (Giữ nguyên canvas không bị chớp màn hình) */}
       {loading && treeNodes.length === 0 && !isBilateralMode ? (
         <div className="tree-canvas-prompt-loading">
           Đang tính toán sơ đồ trực hệ gia phả...
+        </div>
+      ) : treeError && !isBilateralMode ? (
+        <div className="tree-canvas-prompt-empty" role="alert">
+          <div>
+            <p className="tree-empty-clan-title">{treeError}</p>
+          </div>
         </div>
       ) : displayedTreeNodes.length === 0 && !isBilateralMode ? (
         <div className="tree-canvas-prompt-empty">
@@ -954,6 +1005,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
           }}
           onViewBurial={(node) => setBurialModalNode(node)}
           chartConfig={appliedChartConfig}
+          clanName={families.find((f) => f.id === selectedFamilyId)?.name}
           expandTrigger={expandTrigger}
         />
       )}
@@ -1117,7 +1169,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
         <div
           style={{
             position: 'fixed',
-            top: '24px',
+            top: '76px',
             right: '24px',
             background: 'linear-gradient(135deg, #15803d, #16a34a)',
             color: '#ffffff',
@@ -1133,7 +1185,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
             animation: 'modalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-            <span>{successToastMessage}</span>
+          <span>{successToastMessage}</span>
           <button
             onClick={() => setSuccessToastMessage(null)}
             style={{

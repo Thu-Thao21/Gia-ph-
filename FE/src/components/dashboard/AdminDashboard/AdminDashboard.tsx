@@ -411,17 +411,37 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       <div className="admin-analytics-grid">
         <section className="admin-analytics-card">
-          <div className="admin-analytics-heading"><div><h3>Tăng trưởng người dùng & dòng họ</h3><p>Thống kê mô phỏng 6 tháng gần nhất</p></div><span>+18,4%</span></div>
-          <div className="admin-growth-chart" aria-label="Biểu đồ tăng trưởng người dùng và dòng họ">
-            {[{m:'T4',u:46,f:28},{m:'T5',u:55,f:34},{m:'T6',u:62,f:40},{m:'T7',u:71,f:49},{m:'T8',u:82,f:58},{m:'T9',u:94,f:66}].map((point) => <div key={point.m}><span style={{height:`${point.u}%`}} /><i style={{height:`${point.f}%`}} /><small>{point.m}</small></div>)}
+          <div className="admin-analytics-heading"><div><h3>Tổng quan người dùng & dòng họ</h3><p>Số liệu tổng hợp thực tế từ hệ thống</p></div><span>{(stats?.totalUsers ?? 0) + (stats?.totalClans ?? 0)} bản ghi</span></div>
+          <div className="admin-usage-list">
+            {[
+              ['Tổng số tài khoản', stats?.totalUsers ?? 0, (stats?.totalUsers ?? 0) + (stats?.totalClans ?? 0) || 1],
+              ['Tổng số dòng họ', stats?.totalClans ?? 0, (stats?.totalUsers ?? 0) + (stats?.totalClans ?? 0) || 1],
+              ['Hồ sơ chờ phê duyệt', stats?.pendingApprovals ?? 0, Math.max(stats?.totalClans ?? 0, stats?.pendingApprovals ?? 0, 1)],
+            ].map(([label, value, total]) => (
+              <div key={label as string}>
+                <div><span>{label}</span><strong>{value}</strong></div>
+                <i><span style={{ width: `${Math.min(100, Math.round(((value as number) / (total as number)) * 100))}%` }} /></i>
+              </div>
+            ))}
           </div>
-          <div className="admin-chart-legend"><span><i className="users" /> Người dùng</span><span><i className="families" /> Dòng họ</span></div>
         </section>
         <section className="admin-analytics-card usage">
-          <div className="admin-analytics-heading"><div><h3>Mức sử dụng hệ thống</h3><p>Phân bổ theo module</p></div><span>30 ngày</span></div>
-          <div className="admin-usage-list">{[
-            ['Cây gia phả', 88], ['Hồ sơ thành viên', 74], ['Kho tư liệu', 61], ['Phòng thờ số', 48], ['Quỹ gia tộc', 36]
-          ].map(([label,value]) => <div key={label as string}><div><span>{label}</span><strong>{value}%</strong></div><i><span style={{width:`${value}%`}} /></i></div>)}</div>
+          <div className="admin-analytics-heading"><div><h3>Tình trạng hồ sơ đăng ký</h3><p>Phân bổ theo trạng thái thực tế</p></div><span>{stats?.totalRegistrations ?? 0} hồ sơ</span></div>
+          <div className="admin-usage-list">
+            {[
+              ['Chờ duyệt', stats?.pendingApprovals ?? 0],
+              ['Đã xử lý', Math.max(0, (stats?.totalRegistrations ?? 0) - (stats?.pendingApprovals ?? 0))],
+            ].map(([label, value]) => {
+              const totalReg = stats?.totalRegistrations ?? 0;
+              const pct = totalReg ? Math.round(((value as number) / totalReg) * 100) : 0;
+              return (
+                <div key={label as string}>
+                  <div><span>{label}</span><strong>{value} ({pct}%)</strong></div>
+                  <i><span style={{ width: `${pct}%` }} /></i>
+                </div>
+              );
+            })}
+          </div>
         </section>
       </div>
 

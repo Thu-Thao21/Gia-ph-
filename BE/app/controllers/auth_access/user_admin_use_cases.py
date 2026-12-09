@@ -220,26 +220,24 @@ async def list_clan_users(
     # nhưng chưa có bản ghi trực tiếp trong clan_memberships (nếu trang 1 & không lọc status)
     extra_users = []
     if query.page == 1 and query.membership_status is None:
-        from sqlalchemy import select
-        from app.models.genealogy.entities import Person, PersonAccountLink
-        from app.models.user_access.entities import Account
+        from app.models.family.entities import PersonAccountLink
+        from app.models.user_access.entities import User
 
         extra_stmt = (
-            select(Account)
-            .join(PersonAccountLink, PersonAccountLink.user_id == Account.id)
-            .join(Person, Person.id == PersonAccountLink.person_id)
+            select(User)
+            .join(PersonAccountLink, PersonAccountLink.user_id == User.user_id)
             .where(
-                Person.family_id == clan_id,
+                PersonAccountLink.clan_id == clan_id,
                 PersonAccountLink.status == "ACTIVE",
-                Account.id.notin_(ids) if ids else True,
+                User.user_id.notin_(ids) if ids else True,
             )
             .distinct()
         )
         extra_res = await family._session.execute(extra_stmt)
         extra_users = list(extra_res.scalars().all())
         for eu in extra_users:
-            if eu.id not in ids:
-                ids.append(eu.id)
+            if eu.user_id not in ids:
+                ids.append(eu.user_id)
 
     roles = await users.list_clan_role_codes(clan_id, ids)
     fa_ids = await family.list_active_fa_user_ids(clan_id, ids)

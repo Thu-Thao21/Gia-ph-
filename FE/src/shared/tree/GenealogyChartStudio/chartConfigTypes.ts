@@ -155,7 +155,7 @@ export const DEFAULT_GENEALOGY_CHART_CONFIG: GenealogyChartConfig = {
   maxGenerations: 0,
   siblingSpacing: 48,
   generationSpacing: 96,
-  zigzagCompact: false,
+  zigzagCompact: true,
   genNumberFormat: 'number',
 
   showSpouses: true,

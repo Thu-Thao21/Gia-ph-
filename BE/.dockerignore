@@ -3,5 +3,10 @@ venv/
 .venv/
 *.pyc
 .env
+.env*
 *.sqlite3
 *.log
+*service-account*.json
+firebase-service-account*.json
+secrets/
+uploads/

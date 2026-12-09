@@ -288,7 +288,11 @@ export const PrivacySettingsTab: React.FC<PrivacySettingsTabProps> = ({ memberId
             {isDirty ? 'Có thay đổi chưa lưu' : 'Đã đồng bộ trên thiết bị'}
           </span>
           <small>Cập nhật: {formatUpdatedAt(savedSettings.updatedAt)}</small>
-          {memberId && <small>Mã hồ sơ: {memberId}</small>}
+          {memberId && (
+            <small title={memberId}>
+              Mã hồ sơ: {memberId.length > 12 ? `${memberId.slice(0, 8)}…${memberId.slice(-4)}` : memberId}
+            </small>
+          )}
         </div>
       </header>
 

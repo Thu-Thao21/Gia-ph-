@@ -49,6 +49,21 @@ export const GenealogyChartCanvas: React.FC<GenealogyChartCanvasProps> = ({
   const dragStartRef = useRef({ x: 0, y: 0, scrollLeft: 0, scrollTop: 0 });
   const [isPanning, setIsPanning] = useState(false);
 
+  // Pan & Zoom riêng cho cây gia phả bên trong khung phổ bạt
+  const [treePan, setTreePan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [treeScale, setTreeScale] = useState<number>(1);
+  const panStartRef = useRef<{ x: number; y: number; origX: number; origY: number } | null>(null);
+
+  // Tự động co vừa khít toàn bộ phả đồ vào khung nhìn khi mở Phả đồ Studio
+  useEffect(() => {
+    const vp = viewportRef.current;
+    if (!vp || !onZoomChange) return;
+    const vW = vp.clientWidth || 1000;
+    const vH = vp.clientHeight || 640;
+    const fit = Math.min(1.0, Math.max(0.15, Math.min((vW - 32) / chartContentWidth, (vH - 32) / chartContentHeight)));
+    onZoomChange(Math.round(fit * 100) / 100);
+  }, [chartContentWidth, chartContentHeight, onZoomChange]);
+
   // Set tất cả ID mở rộng khi config.expandAll bật
   const expandedIds = useMemo(() => {
     const ids = new Set<string>();
@@ -172,35 +187,19 @@ export const GenealogyChartCanvas: React.FC<GenealogyChartCanvasProps> = ({
     if (!viewport) return;
 
     const handleWheel = (e: WheelEvent) => {
+      // Ctrl/Meta + Wheel: giữ nguyên cho trình duyệt zoom cả trang web
       if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (onZoomChange) {
-          const delta = e.deltaY < 0 ? 0.08 : -0.08;
-          onZoomChange((prev: number) => {
-            const next = Math.round((prev + delta) * 100) / 100;
-            return Math.min(2.0, Math.max(0.08, next));
-          });
-        }
         return;
       }
 
-      if (e.shiftKey || config.direction === 'horizontal') {
-        e.preventDefault();
-        viewport.scrollLeft += (e.deltaY || e.deltaX) * 1.2;
-      } else {
-        const canScrollUp = e.deltaY < 0 && viewport.scrollTop > 0;
-        const canScrollDown =
-          e.deltaY > 0 && viewport.scrollTop < viewport.scrollHeight - viewport.clientHeight - 1;
-        if (canScrollUp || canScrollDown) {
-          e.preventDefault();
-          viewport.scrollTop += e.deltaY;
-        }
-        if (e.deltaX) {
-          e.preventDefault();
-          viewport.scrollLeft += e.deltaX;
-        }
-      }
+      // Lăn chuột trong phổ bạt: zoom riêng cây gia phả bên trong khung phổ bạt
+      e.preventDefault();
+      e.stopPropagation();
+      const delta = e.deltaY < 0 ? 0.08 : -0.08;
+      setTreeScale((prev) => {
+        const next = Math.round((prev + delta) * 100) / 100;
+        return Math.min(2.5, Math.max(0.25, next));
+      });
     };
 
     viewport.addEventListener('wheel', handleWheel, { passive: false });
@@ -297,6 +296,32 @@ export const GenealogyChartCanvas: React.FC<GenealogyChartCanvasProps> = ({
           width={chartContentWidth * zoomScale}
           height={chartContentHeight * zoomScale}
           viewBox={`0 0 ${chartContentWidth} ${chartContentHeight}`}
+          onMouseDown={(e) => {
+            if (e.button !== 0) return;
+            const target = e.target as HTMLElement;
+            if (target.closest('.chart-person-card-group')) return;
+            panStartRef.current = {
+              x: e.clientX,
+              y: e.clientY,
+              origX: treePan.x,
+              origY: treePan.y,
+            };
+          }}
+          onMouseMove={(e) => {
+            if (!panStartRef.current) return;
+            const dx = (e.clientX - panStartRef.current.x) / Math.max(0.2, zoomScale);
+            const dy = (e.clientY - panStartRef.current.y) / Math.max(0.2, zoomScale);
+            setTreePan({
+              x: panStartRef.current.origX + dx,
+              y: panStartRef.current.origY + dy,
+            });
+          }}
+          onMouseUp={() => {
+            panStartRef.current = null;
+          }}
+          onMouseLeave={() => {
+            panStartRef.current = null;
+          }}
           style={{
             transformOrigin: 'top left',
             fontFamily: fontFamilyCss,
@@ -304,9 +329,20 @@ export const GenealogyChartCanvas: React.FC<GenealogyChartCanvasProps> = ({
             boxShadow: '0 12px 40px rgba(15, 23, 42, 0.12)',
             borderRadius: config.showBorder ? '16px' : '0px',
             backgroundColor: config.backgroundColor,
+            cursor: panStartRef.current ? 'grabbing' : 'grab',
+            textRendering: 'geometricPrecision',
+            shapeRendering: 'geometricPrecision',
           }}
         >
           <defs>
+            <clipPath id="pha-do-inner-clip">
+              <rect
+                x={COUPLET_WIDTH + BORDER_PADDING}
+                y={HEADER_HEIGHT}
+                width={Math.max(100, chartContentWidth - 2 * (COUPLET_WIDTH + BORDER_PADDING))}
+                height={Math.max(100, chartContentHeight - HEADER_HEIGHT - BORDER_PADDING)}
+              />
+            </clipPath>
             {/* Filter bóng đổ cho Person Card */}
             <filter id="chart-card-shadow" x="-8%" y="-8%" width="120%" height="120%">
               <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#0f172a" floodOpacity="0.08" />
@@ -598,9 +634,10 @@ export const GenealogyChartCanvas: React.FC<GenealogyChartCanvasProps> = ({
           )}
 
           {/* 6. VÙNG PHẢ HỆ CHÍNH (CÂY THÀNH VIÊN VÀ ĐƯỜNG NỐI HUYẾT THỐNG) */}
+          <g clipPath="url(#pha-do-inner-clip)">
           <g
             className="chart-main-tree-layer"
-            transform={`translate(${COUPLET_WIDTH + BORDER_PADDING}, ${HEADER_HEIGHT})`}
+            transform={`translate(${COUPLET_WIDTH + BORDER_PADDING + treePan.x}, ${HEADER_HEIGHT + treePan.y}) scale(${treeScale})`}
           >
             {/* 6.1. ĐƯỜNG NỐI HUYẾT THỐNG (SVG BUSBARS & DROP LINES) */}
             <g className="chart-connector-lines">
@@ -875,6 +912,7 @@ export const GenealogyChartCanvas: React.FC<GenealogyChartCanvasProps> = ({
               })}
             </g>
           </g>
+          </g>
 
           {/* 7. CHÂN TRANG BẢN IN (PRINT FOOTER METADATA) */}
           <g
@@ -887,6 +925,69 @@ export const GenealogyChartCanvas: React.FC<GenealogyChartCanvasProps> = ({
             </text>
           </g>
         </svg>
+      </div>
+
+      {/* Thanh điều khiển nhanh cây bên trong phổ bạt */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '18px',
+          right: '24px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          background: 'rgba(255, 255, 255, 0.94)',
+          backdropFilter: 'blur(8px)',
+          border: '1px solid #cbd5e1',
+          borderRadius: '10px',
+          padding: '6px 10px',
+          boxShadow: '0 4px 14px rgba(15, 23, 42, 0.12)',
+          zIndex: 20,
+          fontSize: '12px',
+          fontWeight: 600,
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setTreeScale((s) => Math.max(0.25, Math.round((s - 0.15) * 100) / 100))}
+          style={{ border: '1px solid #cbd5e1', background: '#f8fafc', borderRadius: '6px', padding: '3px 8px', cursor: 'pointer' }}
+          title="Thu nhỏ cây trong phổ bạt"
+        >
+          −
+        </button>
+        <span style={{ minWidth: '46px', textAlign: 'center', color: '#0f172a' }}>
+          {Math.round(treeScale * 100)}%
+        </span>
+        <button
+          type="button"
+          onClick={() => setTreeScale((s) => Math.min(2.5, Math.round((s + 0.15) * 100) / 100))}
+          style={{ border: '1px solid #cbd5e1', background: '#f8fafc', borderRadius: '6px', padding: '3px 8px', cursor: 'pointer' }}
+          title="Phóng to cây trong phổ bạt"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setTreeScale(1.6);
+            setTreePan({ x: 0, y: 0 });
+          }}
+          style={{ border: '1px solid #2563eb', background: '#eff6ff', color: '#1d4ed8', borderRadius: '6px', padding: '3px 8px', cursor: 'pointer' }}
+          title="Phóng to để đọc rõ tên từng người"
+        >
+          Đọc rõ
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setTreeScale(1);
+            setTreePan({ x: 0, y: 0 });
+          }}
+          style={{ border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', borderRadius: '6px', padding: '3px 8px', cursor: 'pointer' }}
+          title="Đưa cây về vị trí mặc định trong phổ bạt"
+        >
+          Mặc định
+        </button>
       </div>
     </div>
   );

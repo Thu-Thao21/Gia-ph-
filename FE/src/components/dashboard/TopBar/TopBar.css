@@ -4,7 +4,7 @@
   z-index: 100;
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
-  border-bottom: 1.5px solid #111827;
+  border-bottom: none;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
   height: 70px;
   display: flex;
@@ -83,7 +83,7 @@
   height: 38px;
   padding: 8px 16px 8px 40px;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #e2e8f0;
   background-color: #f8fafc;
   font-size: 13.5px;
   color: #0f172a;
@@ -331,7 +331,7 @@
 
 .topbar-notif-item.unread {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #e2e8f0;
   border-left: 4px solid #000000;
 }
 
@@ -814,7 +814,7 @@
 .topbar-notif-modal-btn-secondary {
   padding: 10px 20px;
   border-radius: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #e2e8f0;
   background: #ffffff;
   color: #475569;
   font-size: 13.5px;

@@ -1208,6 +1208,12 @@ class SmartExcelService:
         inserted_pc_pairs: Set[Tuple[uuid.UUID, uuid.UUID]] = set()
         rels_to_insert = []
 
+        existing_pids_res = await db.execute(
+            text("SELECT person_id FROM persons WHERE clan_id = :cid"),
+            {"cid": clan_id},
+        )
+        valid_person_uids: Set[uuid.UUID] = {r[0] for r in existing_pids_res.all() if r[0]} | set(person_id_map.values())
+
         for r in rels_data:
             p1_code = r.get("person1")
             p2_code = r.get("person2")
@@ -1228,7 +1234,7 @@ class SmartExcelService:
                 except ValueError:
                     continue
 
-            if uid1 == uid2:
+            if uid1 == uid2 or uid1 not in valid_person_uids or uid2 not in valid_person_uids:
                 continue
 
             rel_type = r.get("relationshipType")

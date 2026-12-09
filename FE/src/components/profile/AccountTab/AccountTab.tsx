@@ -20,7 +20,9 @@ export const AccountTab: React.FC<AccountTabProps> = ({ member }) => {
         <div className="profile-info-grid">
           <div className="profile-info-item">
             <span className="profile-info-label">Mã tài khoản (User ID)</span>
-            <span className="profile-info-value">{member.userId || 'Chưa liên kết tài khoản hệ thống'}</span>
+            <span className="profile-info-value" title={member.userId || undefined}>
+              {member.userId ? (member.userId.length > 12 ? `${member.userId.slice(0, 8)}…${member.userId.slice(-4)}` : member.userId) : 'Chưa liên kết tài khoản hệ thống'}
+            </span>
           </div>
 
           <div className="profile-info-item">

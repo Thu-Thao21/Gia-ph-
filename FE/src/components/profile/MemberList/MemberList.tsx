@@ -52,12 +52,20 @@ export const MemberList: React.FC<MemberListProps> = ({ onSelectMember, initialF
   useEffect(() => {
     let isCancelled = false;
     setLoading(true);
-    fetchMembers({ familyId: selectedFamilyId || undefined, search: searchTerm }).then((res) => {
-      if (!isCancelled) {
-        setMembers(res.items);
-        setLoading(false);
-      }
-    });
+    fetchMembers({ familyId: selectedFamilyId || undefined, search: searchTerm })
+      .then((res) => {
+        if (!isCancelled) {
+          setMembers(res.items);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (!isCancelled) {
+          console.error('Lỗi tải danh sách thành viên:', err);
+          setMembers([]);
+          setLoading(false);
+        }
+      });
     return () => {
       isCancelled = true;
     };

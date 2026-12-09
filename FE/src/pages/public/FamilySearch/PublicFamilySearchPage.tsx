@@ -237,7 +237,9 @@ export const PublicFamilySearchPage: React.FC = () => {
                         <span className="pub-badge-dot" />
                         DÒNG HỌ ĐÃ XÁC THỰC
                       </span>
-                      <span className="pub-profile-code">Mã: {selectedPublicFamily.code || selectedPublicFamily.id}</span>
+                      <span className="pub-profile-code" title={selectedPublicFamily.code || selectedPublicFamily.id}>
+                        Mã: {selectedPublicFamily.code || selectedPublicFamily.id.slice(0, 8)}
+                      </span>
                     </div>
                     <h2 className="pub-profile-title">{selectedPublicFamily.name}</h2>
                   </div>

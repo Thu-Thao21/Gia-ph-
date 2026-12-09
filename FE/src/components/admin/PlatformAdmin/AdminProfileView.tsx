@@ -23,6 +23,7 @@ export const AdminProfileView: React.FC<AdminProfileViewProps> = ({ onNavigateTa
   const email = account?.email || 'admin@giaphaviet.vn';
   const phone = account?.phone_e164 || 'Chưa thiết lập';
   const accountId = account?.id || 'sa-00000000-0000-0000-0000-000000000001';
+  const shortAccountId = accountId.length > 14 ? `${accountId.slice(0, 8)}…${accountId.slice(-4)}` : accountId;
   const primaryRole = account?.primary_role?.toUpperCase() || 'SYSTEM_ADMIN';
   const status = account?.status || 'ACTIVE';
 
@@ -172,7 +173,7 @@ export const AdminProfileView: React.FC<AdminProfileViewProps> = ({ onNavigateTa
               <div className="admin-info-row">
                 <span className="info-label">Mã định danh (ID):</span>
                 <div className="info-value-group">
-                  <code className="admin-uuid">{accountId}</code>
+                  <code className="admin-uuid" title={accountId}>{shortAccountId}</code>
                   <button type="button" className="btn-copy-id" onClick={handleCopyId}>
                     {copiedId ? '✓ Đã chép' : 'Sao chép'}
                   </button>

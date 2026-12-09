@@ -124,7 +124,7 @@ export const PaymentTransactionManagement: React.FC = () => {
         <article className="s6a-metric-card"><span>Tổng giao dịch</span><strong>{transactions.length}</strong><small>Trong hệ thống</small></article>
         <article className="s6a-metric-card"><span>Doanh thu thành công</span><strong>{formatVnd(successfulRevenue)}</strong><small>Không gồm khoản hoàn tiền</small></article>
         <article className="s6a-metric-card"><span>Chờ đối soát</span><strong>{formatVnd(pendingAmount)}</strong><small>{transactions.filter((item) => item.status === 'pending').length} giao dịch</small></article>
-        <article className="s6a-metric-card"><span>Tỷ lệ thành công</span><strong>{Math.round((transactions.filter((item) => item.status === 'success').length / transactions.length) * 100)}%</strong><small>Theo trạng thái hiện tại</small></article>
+        <article className="s6a-metric-card"><span>Tỷ lệ thành công</span><strong>{transactions.length ? Math.round((transactions.filter((item) => item.status === 'success').length / transactions.length) * 100) : 0}%</strong><small>Theo trạng thái hiện tại</small></article>
       </div>
 
       <div className="s6a-content-card">

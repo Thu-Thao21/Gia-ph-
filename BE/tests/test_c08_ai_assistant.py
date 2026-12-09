@@ -109,6 +109,67 @@ def test_anti_bleed_detection_logic():
     assert is_follow_up is False  # Must NOT be a follow-up!
 
 
+async def test_aic10_withdrawn_consent_excludes_living_person():
+    """AIC_10: When AI consent is withdrawn (no active consent row), living person data is redacted."""
+    from types import SimpleNamespace
+    from app.services.ai.context_filter import AIContextFilterService
+
+    clan_id = uuid.uuid4()
+    living_person = SimpleNamespace(
+        id=uuid.uuid4(),
+        full_name="Nguyễn Văn Test",
+        gender="male",
+        birth_date=None,
+        death_date=None,
+        is_alive=True,
+        generation=3,
+        bio="Thông tin nhạy cảm",
+    )
+    clan_setting = ClanAISetting(
+        clan_id=clan_id,
+        ai_enabled=True,
+        allowed_data_scopes={"general_history": True, "personal_data": True, "images": False},
+    )
+
+    class _FakeRes:
+        def __init__(self, scalar=None, scalars_list=None):
+            self._scalar = scalar
+            self._scalars_list = scalars_list or []
+
+        def scalar_one_or_none(self):
+            return self._scalar
+
+        def scalars(self):
+            return self
+
+        def all(self):
+            return self._scalars_list
+
+    class _FakeDB:
+        def __init__(self):
+            self.calls = 0
+
+        async def execute(self, stmt):
+            self.calls += 1
+            if self.calls == 1:
+                return _FakeRes(scalar=clan_setting)
+            if self.calls == 2:
+                return _FakeRes(scalars_list=[])  # no active consent
+            return _FakeRes(scalars_list=[living_person.id])  # explicitly withdrawn (granted=False)
+
+    result = await AIContextFilterService().filter_persons_context(
+        db=_FakeDB(),
+        clan_id=clan_id,
+        purpose="genealogyData",
+        candidate_persons=[living_person],
+    )
+    assert result.clan_ai_enabled is True
+    assert result.allowed_count == 0
+    assert result.redacted_count == 1
+    assert "Nguyễn Văn Test" not in result.sanitized_context_text
+
+
+
 
 
 

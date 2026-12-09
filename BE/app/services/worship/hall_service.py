@@ -591,8 +591,9 @@ class WorshipHallService:
 
     @staticmethod
     def _raise_already_offered(offering_type: str, now: datetime) -> None:
-        nxt = next_offer_at(now)
-        wait = max(0, int((nxt - _aware(now)).total_seconds()))
+        aware_now = now.replace(tzinfo=timezone.utc) if now.tzinfo is None else now
+        nxt = next_offer_at(aware_now)
+        wait = max(0, int((nxt - aware_now).total_seconds()))
         what = "viết Lời viếng" if offering_type == BLESSING else "thắp hương"
         raise AppError(
             ErrorCode.ALREADY_OFFERED_TODAY,

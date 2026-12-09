@@ -154,6 +154,7 @@ async def list_clan_announcements(
 ):
     """List all broadcast announcements for a clan."""
     f_uuid = _family_uuid(family_id)
+    await _require(db, account, f_uuid, "family.view")
 
     clan_res = await db.execute(select(Clan).where(Clan.clan_id == f_uuid))
     clan = clan_res.scalar_one_or_none()

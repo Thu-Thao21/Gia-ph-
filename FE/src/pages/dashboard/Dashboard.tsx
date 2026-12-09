@@ -220,7 +220,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userName, onLogout }) => {
   const [activeTab, setActiveTab] = useState('dashboard');
   const isMobile = useIsMobile();
   const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
   const [isProcessingToastOpen, setIsProcessingToastOpen] = useState(false);
   const [isFloatingAIChatOpen, setIsFloatingAIChatOpen] = useState(false);
@@ -309,13 +309,24 @@ export const Dashboard: React.FC<DashboardProps> = ({ userName, onLogout }) => {
     setActiveTab('dashboard');
   }, [location.pathname]);
 
-  // Navigate tab
+  // Auto-collapse sidebar on Family Tree tabs so the tree gets maximum viewport width
+  const TREE_TABS = React.useMemo(() => new Set(['tree', 'tree-vertical', 'tree-horizontal', 'tree-focus', 'family-tree', 'admin-tree']), []);
+
+  useEffect(() => {
+    if (TREE_TABS.has(activeTab)) {
+      setIsSidebarCollapsed(true);
+    }
+  }, [activeTab, TREE_TABS]);
+
+  // Navigate tab & auto-close overlay drawer on all pages
   const handleSelectTab = useCallback((tabId: string) => {
     if (tabId === 'ai-assistant') {
       setIsFloatingAIChatOpen(true);
+      setIsSidebarCollapsed(true);
       return;
     }
     setActiveTab(tabId);
+    setIsSidebarCollapsed(true);
 
     // Clear selectedMemberId overlay when switching to non-profile tabs
     if (tabId !== 'member-profile' && tabId !== 'my-profile') {
@@ -742,6 +753,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ userName, onLogout }) => {
       />
 
       <div className="dashboard-body-row">
+        {!isSidebarCollapsed && (
+          <div
+            className="sidebar-overlay-backdrop"
+            onClick={() => setIsSidebarCollapsed(true)}
+            aria-hidden="true"
+          />
+        )}
         <Sidebar
           activeTab={activeTab}
           onSelectTab={handleSelectTab}

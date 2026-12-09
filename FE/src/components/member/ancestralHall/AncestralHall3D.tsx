@@ -610,8 +610,8 @@ const createPlaqueTexture = (rawText: string): CanvasTexture => {
   ctx.strokeRect(26, 26, w - 52, h - 52);
   drawCornerOrnaments(ctx, w, h, 14);
   const text = (rawText.trim() || DEFAULT_HALL_TITLE).toLocaleUpperCase('vi-VN');
-  const maxWidth = w - 260;
-  const size = fitFontSize(ctx, text, 700, maxWidth, 112, 40);
+  const maxWidth = w - 180;
+  const size = fitFontSize(ctx, text, 700, maxWidth, 112, 24);
   const font = `700 ${size}px ${FONT_FAMILY}`;
   const shown = truncateToFit(ctx, text, font, maxWidth);
   ctx.font = font;

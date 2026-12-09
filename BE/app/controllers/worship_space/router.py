@@ -299,6 +299,12 @@ async def get_person_burial(
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid person_id")
 
+    p_res = await db.execute(select(Person).where(Person.id == p_uuid))
+    person = p_res.scalar_one_or_none()
+    if not person:
+        raise HTTPException(status_code=404, detail="Không tìm thấy thành viên")
+    await AccessService(db).require_family_permission(account, str(person.family_id), "person.view")
+
     res = await db.execute(select(PersonBurial).where(PersonBurial.person_id == p_uuid))
     b = res.scalar_one_or_none()
     if not b:
@@ -340,6 +346,12 @@ async def upsert_person_burial(
 
     await _require_branch_scope(db, account, person.family_id, person.branch_id, "family.update")
 
+    p_res = await db.execute(select(Person).where(Person.id == p_uuid))
+    person = p_res.scalar_one_or_none()
+    if not person:
+        raise HTTPException(status_code=404, detail="Không tìm thấy thành viên")
+    await AccessService(db).require_family_permission(account, str(person.family_id), "person.update")
+
     b_res = await db.execute(select(PersonBurial).where(PersonBurial.person_id == p_uuid))
     b = b_res.scalar_one_or_none()
     if not b:
@@ -375,6 +387,12 @@ async def delete_person_burial(
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid person_id")
 
+    p_res = await db.execute(select(Person).where(Person.id == p_uuid))
+    person = p_res.scalar_one_or_none()
+    if not person:
+        raise HTTPException(status_code=404, detail="Không tìm thấy thành viên")
+    await AccessService(db).require_family_permission(account, str(person.family_id), "person.update")
+
     b_res = await db.execute(select(PersonBurial).where(PersonBurial.person_id == p_uuid))
     b = b_res.scalar_one_or_none()
     if b:
@@ -393,6 +411,7 @@ async def list_location_proposals(
 ):
     """Danh sách các đề xuất cập nhật mộ phần/địa điểm của thành viên."""
     f_uuid = _family_uuid(family_id)
+    await AccessService(db).require_family_permission(account, str(f_uuid), "family.view")
 
     stmt = select(LocationProposal).where(LocationProposal.clan_id == f_uuid).order_by(LocationProposal.created_at.desc())
     if status_filter:
@@ -427,6 +446,7 @@ async def submit_location_proposal(
 ):
     """Thành viên gửi đề xuất thông tin mộ phần/địa điểm thờ tự lên Ban quản trị."""
     f_uuid = _family_uuid(family_id)
+    await AccessService(db).require_family_permission(account, str(f_uuid), "family.view")
 
     new_p = LocationProposal(
         clan_id=f_uuid,

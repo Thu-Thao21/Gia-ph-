@@ -227,32 +227,37 @@ export async function buildErgoTreeFromDB(
       const focusGen = focusM.generation || 1;
       const visitedInFocus = new Set<string>();
 
-      // 1. Tìm các thế hệ con cháu của focusM
-      const getDescendantGens = (mId: string): number[] => {
+      // 1. Tìm các thế hệ con cháu của focusM (có chống chu trình)
+      const getDescendantGens = (mId: string, seen = new Set<string>()): number[] => {
+        if (seen.has(mId)) return [];
+        seen.add(mId);
         const gens: number[] = [];
-        const children = allMembers.filter((m) => (m as any).fatherId === mId || (m as any).motherId === mId);
-        children.forEach((c) => {
+        const directChildren = childrenByParentId.get(mId) || [];
+        directChildren.forEach((c) => {
           if (c.generation) gens.push(c.generation);
-          gens.push(...getDescendantGens(c.id));
+          gens.push(...getDescendantGens(c.id, seen));
         });
         return gens;
       };
 
       const descGens = getDescendantGens(focusM.id);
       const maxDescGen = descGens.length > 0 ? Math.max(...descGens) : focusGen;
-      const descDepth = Math.min(3, Math.max(0, maxDescGen - focusGen));
+      const descDepth = Math.min(2, Math.max(0, maxDescGen - focusGen));
 
-      // Số thế hệ đi lên tổ tiên (tối đa sao cho tổng số đời hiển thị = 4)
+      // Số thế hệ đi lên tổ tiên (tối đa sao cho tổng số đời hiển thị = 4, luôn ưu tiên hiện ít nhất 1 đời cha mẹ nếu có)
       const targetGenerations = 4;
-      const stepsUp = Math.max(0, targetGenerations - 1 - descDepth);
+      const stepsUp = Math.max(1, targetGenerations - 1 - descDepth);
 
-      // Đi ngược lên tổ tiên trực hệ của focusM
+      // Đi ngược lên tổ tiên trực hệ của focusM và ghi nhận đường trực hệ (directLineIds)
+      const directLineIds = new Set<string>([focusM.id]);
       let currentAncestor: Member = focusM;
       for (let step = 0; step < stepsUp; step++) {
         const pFather = (currentAncestor as any).fatherId ? memberMap.get((currentAncestor as any).fatherId) : null;
         const pMother = (currentAncestor as any).motherId ? memberMap.get((currentAncestor as any).motherId) : null;
         const parent = pFather || pMother;
         if (parent) {
+          directLineIds.add(parent.id);
+          getSpouses(parent).forEach((s) => directLineIds.add(s.id));
           currentAncestor = parent;
         } else {
           break;
@@ -267,13 +272,19 @@ export async function buildErgoTreeFromDB(
         );
         if (husband) {
           rootFocusMember = husband;
+          directLineIds.add(husband.id);
         }
       }
 
       const rootGen = rootFocusMember.generation || 1;
       const maxAllowedGen = rootGen + targetGenerations - 1;
+      const focusParentIds = new Set<string>();
+      if ((focusM as any).fatherId) focusParentIds.add((focusM as any).fatherId);
+      if ((focusM as any).motherId) focusParentIds.add((focusM as any).motherId);
 
-      // Xây dựng cây con đệ quy chỉ trong giới hạn maxAllowedGen (4 đời)
+      // Xây dựng cây con 4 đời lấy focusM làm trung tâm:
+      // - Từ tổ tiên phía trên cha mẹ của focusM: chỉ giữ nhánh trực hệ dẫn tới focusM (tránh kéo hàng chục nhánh họ hàng xa)
+      // - Từ cha mẹ của focusM trở xuống (focusM, anh/chị/em, con cháu): giữ đầy đủ trong phạm vi 4 đời
       const buildFocusChildrenRecursive = (parentId: string, visited: Set<string>): ErgoTreeNode[] => {
         if (visited.has(parentId)) return [];
         visited.add(parentId);
@@ -285,7 +296,6 @@ export async function buildErgoTreeFromDB(
         const spouses = getSpouses(parentM);
         spouses.forEach((s) => visitedInFocus.add(s.id));
 
-        // Lấy toàn bộ con từ cha hoặc mẹ (kể cả phối ngẫu) qua map O(1)
         const childCandidateMap = new Map<string, Member>();
         const parentChildren = childrenByParentId.get(parentId) || [];
         parentChildren.forEach((c) => childCandidateMap.set(c.id, c));
@@ -295,13 +305,16 @@ export async function buildErgoTreeFromDB(
           spChildren.forEach((c) => childCandidateMap.set(c.id, c));
         });
 
-        // Lọc con cái không vượt quá thế hệ tối đa của khung 4 đời và chưa thăm
-        const allowedChildren = Array.from(childCandidateMap.values()).filter(
-          (c) =>
-            !visited.has(c.id) &&
-            !visitedInFocus.has(c.id) &&
-            (c.generation || (parentM.generation || 1) + 1) <= maxAllowedGen
-        );
+        const parentGen = parentM.generation || 1;
+        const isAboveFocusParents = parentGen < (focusGen - 1);
+
+        const allowedChildren = Array.from(childCandidateMap.values()).filter((c) => {
+          if (visited.has(c.id) || visitedInFocus.has(c.id)) return false;
+          if ((c.generation || parentGen + 1) > maxAllowedGen) return false;
+          // Ở tầng tổ tiên xa (trên cha mẹ của focusM), chỉ đi theo đường trực hệ dẫn tới focusM
+          if (isAboveFocusParents && !directLineIds.has(c.id)) return false;
+          return true;
+        });
 
         return allowedChildren.map((c) => {
           visitedInFocus.add(c.id);
@@ -437,7 +450,7 @@ export async function buildErgoTreeFromDB(
     return { rootNodes, allMembers };
   } catch (err) {
     console.error('API buildErgoTreeFromDB error:', err);
-    return { rootNodes: [], allMembers: [] };
+    throw err;
   }
 }
 
