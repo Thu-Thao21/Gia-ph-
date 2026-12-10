@@ -70,13 +70,14 @@
   width: fit-content;
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #eef5ff;
+  padding: 4px 11px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -112,16 +113,18 @@
 }
 
 .family-primary-button {
-  background: #fff;
-  color: #2452c2;
-  box-shadow: 0 8px 20px rgba(18, 49, 126, 0.2);
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
   position: relative;
   z-index: 1;
 }
 
 .family-primary-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(18, 49, 126, 0.28);
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
 
 .family-primary-button:active,
@@ -130,16 +133,15 @@
 }
 
 .family-members-stats {
-  width: min(610px, calc(100% - 48px));
+  width: min(610px, 100%);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: -20px 24px 24px auto;
+  margin: 0 0 0 auto;
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.98);
+  background: #ffffff;
   border: 1px solid rgba(214, 223, 237, 0.95);
-  border-radius: 16px;
-  box-shadow: 0 13px 30px rgba(30, 64, 175, 0.09);
+  border-radius: 8px;
 }
 
 .family-members-stats > div {
@@ -184,7 +186,7 @@
   gap: 18px;
   padding: 20px 24px;
   border-bottom: 1px solid #edf1f6;
-  background: #fbfcfe;
+  background: transparent;
 }
 
 .family-search-field {

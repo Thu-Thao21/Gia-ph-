@@ -3127,6 +3127,28 @@ export const AncestralHall3D: React.FC<AncestralHall3DProps> = ({
             <button type="button" onClick={() => rigApi.current?.reset()}>
               Về cửa
             </button>
+            <button
+              type="button"
+              title="Toàn màn hình"
+              aria-label="Xem toàn màn hình"
+              onClick={() => {
+                const canvasParent = document.querySelector('canvas')?.parentElement as HTMLElement | null;
+                const container = canvasParent || document.documentElement;
+                if (!document.fullscreenElement) {
+                  container.requestFullscreen?.().catch(() => {});
+                } else {
+                  document.exitFullscreen?.().catch(() => {});
+                }
+              }}
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '6px 9px' }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+              </svg>
+            </button>
           </div>
         </div>
         {pagedTiers.length > 0 && (

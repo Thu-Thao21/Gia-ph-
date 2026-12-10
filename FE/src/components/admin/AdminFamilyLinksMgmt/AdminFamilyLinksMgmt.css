@@ -72,13 +72,14 @@
   width: fit-content;
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #eef5ff;
+  padding: 4px 11px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -99,28 +100,29 @@
 }
 
 .links-hero-btn-primary {
-  min-height: 42px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 22px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  background: #ffffff;
-  color: #2452c2;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
   font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(18, 49, 126, 0.2);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
   position: relative;
   z-index: 1;
 }
 
 .links-hero-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(18, 49, 126, 0.3);
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
 
 .links-hero-btn-primary:active {
@@ -129,16 +131,15 @@
 
 /* Thống kê nổi phía dưới Hero */
 .links-hero-stats {
-  width: min(610px, calc(100% - 48px));
+  width: min(610px, 100%);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: -20px 24px 10px auto;
+  margin: 0 0 0 auto;
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.98);
+  background: #ffffff;
   border: 1px solid rgba(214, 223, 237, 0.95);
-  border-radius: 16px;
-  box-shadow: 0 13px 30px rgba(30, 64, 175, 0.09);
+  border-radius: 8px;
 }
 
 .links-hero-stats > div {
@@ -361,6 +362,7 @@
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.04),
     0 12px 28px -6px rgba(15, 23, 42, 0.06);
+  padding: 18px;
   overflow: hidden;
   transition: all 0.2s ease;
 }
@@ -368,6 +370,8 @@
 .links-table-scroll {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
 }
 
 .links-table {

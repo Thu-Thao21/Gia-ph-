@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { LoadingState } from '../../Feedback/LoadingState';
 import { useAuth } from '../../../context/AuthContext';
 import { useClanContext } from '../../../context/ClanContext';
 import { fetchFamilies } from '../../../services/member.service';
@@ -954,9 +955,7 @@ export const TreeLayout: React.FC<TreeLayoutProps> = ({
 
       {/* Canvas Area - Always renders ErgoTreeCanvas (Giữ nguyên canvas không bị chớp màn hình) */}
       {loading && treeNodes.length === 0 && !isBilateralMode ? (
-        <div className="tree-canvas-prompt-loading">
-          Đang tính toán sơ đồ trực hệ gia phả...
-        </div>
+        <LoadingState message="Đang tính toán sơ đồ trực hệ gia phả..." />
       ) : treeError && !isBilateralMode ? (
         <div className="tree-canvas-prompt-empty" role="alert">
           <div>

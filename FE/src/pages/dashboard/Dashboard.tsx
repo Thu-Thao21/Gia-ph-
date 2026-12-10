@@ -218,6 +218,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ userName, onLogout }) => {
   const location = useLocation();
 
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [isTabTransitioning, setIsTabTransitioning] = useState(false);
+
+  useEffect(() => {
+    setIsTabTransitioning(true);
+    const timer = window.setTimeout(() => setIsTabTransitioning(false), 260);
+    return () => window.clearTimeout(timer);
+  }, [activeTab]);
   const isMobile = useIsMobile();
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -772,7 +779,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userName, onLogout }) => {
             isSidebarCollapsed ? 'collapsed-sidebar' : 'expanded-sidebar'
           }`}
         >
-          {renderMainContent()}
+          {isTabTransitioning ? <LoadingState /> : renderMainContent()}
         </main>
       </div>
 

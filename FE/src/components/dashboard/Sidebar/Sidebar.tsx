@@ -121,17 +121,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           : [{ id: 'ai-consent', label: 'Quyền riêng tư & AI' }]),
       ],
     },
-    {
-      id: 'profile_settings',
-      label: 'HỒ SƠ & CÀI ĐẶT',
-      items: [
-        { id: 'clan-profile', label: 'Hồ sơ gia tộc' },
-        { id: 'my-profile', label: 'Hồ sơ của tôi' },
-        { id: 'my-clans', label: 'Dòng tộc của tôi' },
-        { id: 'my-proposals', label: 'Đề xuất của tôi' },
-        { id: 'privacy-settings', label: 'Quyền riêng tư & Bảo mật' },
-      ],
-    },
   ];
 
   const visibleGroups = unifiedGroups;

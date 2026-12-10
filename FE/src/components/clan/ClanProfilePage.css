@@ -72,36 +72,37 @@
 }
 
 .clan-tag.code {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
 }
 
 .clan-tag.active {
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
 }
 
 .clan-edit-btn {
   padding: 10px 20px;
-  background: #ffffff;
-  color: #1d4ed8;
-  border: 1px solid #ffffff;
-  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
   white-space: nowrap;
 }
 
 .clan-edit-btn:hover {
-  background: #f8fafc;
-  color: #1e40af;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
 
 /* 2. REFINED 4-COLUMN STATS GRID (Cân đối 4 cột, gọn gàng, chữ đen rõ nét) */

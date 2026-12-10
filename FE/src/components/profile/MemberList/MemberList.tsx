@@ -25,6 +25,8 @@ export const MemberList: React.FC<MemberListProps> = ({ onSelectMember, initialF
   const [searchTerm, setSearchTerm] = useState<string>(() => {
     return new URLSearchParams(window.location.search).get('search') || '';
   });
+  const [genderFilter, setGenderFilter] = useState<'all' | 'male' | 'female'>('all');
+  const [pageSize, setPageSize] = useState<number>(20);
   const [loading, setLoading] = useState<boolean>(true);
 
   // Đồng bộ selectedFamilyId khi activeClanId thay đổi từ TopBar
@@ -71,25 +73,22 @@ export const MemberList: React.FC<MemberListProps> = ({ onSelectMember, initialF
     };
   }, [selectedFamilyId, searchTerm]);
 
+  const filteredMembers = members.filter((m) =>
+    genderFilter === 'all' ? true : m.gender === genderFilter
+  );
+  const displayedMembers = filteredMembers.slice(0, pageSize);
+
   return (
     <div className="member-list-container">
       <div className="member-list-header">
         <div>
-          <h2 className="member-list-title">Danh Sách Thành Viên Gia Tộc</h2>
+          <h2 className="member-list-title">Thành viên</h2>
           <p className="member-list-subtitle">
-            Tra cứu hồ sơ, thế hệ và thông tin cá nhân của các thành viên trong dòng họ.
+            Danh sách thành viên theo từng phả đồ. Nhấn vào từng dòng để xem hồ sơ chi tiết.
           </p>
         </div>
 
         <div className="member-list-controls">
-          <input
-            type="text"
-            className="member-search-input"
-            placeholder="Tìm tên, nghề nghiệp..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-
           <select
             className="member-select-filter"
             value={selectedFamilyId}
@@ -106,12 +105,49 @@ export const MemberList: React.FC<MemberListProps> = ({ onSelectMember, initialF
       </div>
 
       <div className="member-table-card">
+        <div className="member-table-toolbar">
+          <div className="member-toolbar-left">
+            <span>Hiển thị</span>
+            <select
+              className="member-pagesize-select"
+              value={pageSize}
+              onChange={(e) => setPageSize(Number(e.target.value))}
+            >
+              <option value={20}>20</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+              <option value={9999}>Tất cả</option>
+            </select>
+            <span>dòng</span>
+          </div>
+
+          <div className="member-toolbar-right">
+            <select
+              className="member-filter-select"
+              value={genderFilter}
+              onChange={(e) => setGenderFilter(e.target.value as 'all' | 'male' | 'female')}
+            >
+              <option value="all">Tất cả giới tính</option>
+              <option value="male">Nam</option>
+              <option value="female">Nữ</option>
+            </select>
+
+            <input
+              type="text"
+              className="member-search-input"
+              placeholder="Tìm theo họ tên..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+        </div>
+
         {loading ? (
           <LoadingState
             message="Đang đồng bộ danh sách nhân khẩu gia tộc..."
             subMessage="Hệ thống đang truy xuất thông tin thành viên từ cơ sở dữ liệu phả hệ."
           />
-        ) : members.length === 0 ? (
+        ) : displayedMembers.length === 0 ? (
           <EmptyState
             variant="members"
             title="Không tìm thấy thành viên phù hợp"
@@ -121,17 +157,17 @@ export const MemberList: React.FC<MemberListProps> = ({ onSelectMember, initialF
           <table className="member-table">
             <thead>
               <tr>
-                <th>Thành viên</th>
-                <th>Giới tính</th>
-                <th>Thế hệ</th>
-                <th>Chi / Nhánh</th>
-                <th>Nghề nghiệp</th>
-                <th>Trạng thái hồ sơ</th>
-                <th>Thao tác</th>
+                <th>HỌ VÀ TÊN</th>
+                <th>GIỚI TÍNH</th>
+                <th>ĐỜI</th>
+                <th>CHI / NHÁNH</th>
+                <th>NGHỀ NGHIỆP</th>
+                <th>TÌNH TRẠNG</th>
+                <th>THAO TÁC</th>
               </tr>
             </thead>
             <tbody>
-              {members.map((m) => (
+              {displayedMembers.map((m) => (
                 <tr key={m.id} onClick={() => onSelectMember(m.id)} style={{ cursor: 'pointer' }}>
                   <td className="member-name-cell">
                     <GenderAvatar gender={m.gender} avatarUrl={m.avatarUrl} size={36} />

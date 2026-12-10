@@ -114,6 +114,7 @@
   background: #ffffff;
   border-radius: 14px;
   border: 1px solid #e2e8f0;
+  padding: 18px;
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
@@ -121,6 +122,8 @@
 .cnm-table-wrap {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
 }
 
 .cnm-table {
@@ -222,7 +225,9 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 20px;
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
 .cnm-modal,
@@ -231,11 +236,22 @@
   border-radius: 16px;
   width: 100%;
   max-width: 580px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   animation: cnmModalSlideIn 0.2s ease-out;
+  margin: auto;
+}
+
+.cnm-modal-card > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
 
 @keyframes cnmModalSlideIn {
@@ -250,11 +266,12 @@
 }
 
 .cnm-modal-header {
-  padding: 20px 24px;
+  padding: 18px 24px;
   border-bottom: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .cnm-modal-header h3 {
@@ -279,11 +296,12 @@
 }
 
 .cnm-modal-body {
-  padding: 24px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-height: 75vh;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -291,6 +309,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .cnm-form-group label {
@@ -303,6 +322,7 @@
 .cnm-select,
 .cnm-textarea {
   width: 100%;
+  max-width: 100%;
   padding: 10px 14px;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
@@ -313,6 +333,10 @@
   box-sizing: border-box;
 }
 
+.cnm-textarea {
+  resize: vertical;
+}
+
 .cnm-input:focus,
 .cnm-select:focus,
 .cnm-textarea:focus {
@@ -321,13 +345,14 @@
 }
 
 .cnm-modal-footer {
-  padding: 16px 24px;
+  padding: 14px 24px;
   border-top: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
   background: #f8fafc;
+  flex-shrink: 0;
 }
 
 .cnm-btn-secondary {
@@ -978,7 +1003,8 @@
 }
 
 .cnm-modal-scroll-body {
-  max-height: 72vh;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -1154,6 +1180,13 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .cnm-spouse-role-grid,
+  .cnm-two-col-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cnm-label-bold {

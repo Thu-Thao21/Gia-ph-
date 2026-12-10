@@ -55,50 +55,62 @@ export const PublicHomePage: React.FC = () => {
         </section>
 
         {/* Feature Highlights Grid (Static Interface) */}
-        <section className="pub-features-section">
-          <h2 className="section-heading">Tính Năng Nổi Bật Dành Cho Dòng Họ</h2>
+        {/* Section 1: Vì sao nên số hóa gia phả (4-column flat strip) */}
+        <section className="pub-features-section" style={{ paddingBottom: '28px' }}>
+          <h2 className="section-heading">Vì Sao Nên Số Hóa Gia Phả?</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginTop: '20px' }}>
+            {[
+              { title: 'Hạn chế nguy cơ thất lạc', desc: 'Lưu trữ tập trung, an toàn trên đám mây, tránh hư hỏng theo thời gian.' },
+              { title: 'Kết nối mọi thế hệ ở xa', desc: 'Con cháu ở bất kỳ đâu đều có thể tra cứu nguồn cội và cập nhật thông tin.' },
+              { title: 'Lưu giữ tư liệu & ngày giỗ', desc: 'Quản lý lịch giỗ tổ, sự kiện dòng họ và hồ sơ từng thành viên rõ ràng.' },
+              { title: 'Phân quyền minh bạch', desc: 'Kiểm soát chặt chẽ quyền xem và chỉnh sửa theo từng chi nhánh, vai trò.' },
+            ].map((item, idx) => (
+              <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px' }}>
+                <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#0f172a', marginBottom: '6px' }}>{item.title}</div>
+                <div style={{ fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>{item.desc}</div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-          <div className="pub-features-grid">
-            <div className="pub-feature-card">
-              <h3 className="feature-title">Cây Gia Phả Tương Tác</h3>
-              <p className="feature-desc">
-                Xem sơ đồ cây gia phả nhiều thế hệ dạng đứng hoặc ngang, thu phóng dễ dàng và tìm kiếm thông tin ông bà, con cháu nhanh chóng.
-              </p>
+        {/* Section 3: Tính năng nổi bật (3-column structured checklist like Gia Phả Đại Việt) */}
+        <section className="pub-features-section" style={{ paddingTop: '12px' }}>
+          <h2 className="section-heading">Tính Năng Nổi Bật</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginTop: '20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '20px' }}>
+              <h3 style={{ margin: '0 0 12px', fontSize: '16px', fontWeight: 700, color: '#1d4ed8', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
+                Phả Đồ &amp; Phả Hệ
+              </h3>
+              <ul style={{ margin: 0, paddingLeft: '18px', color: '#334155', fontSize: '13.5px', lineHeight: 1.8 }}>
+                <li>Cây gia phả trực hệ nhiều thế hệ (đứng / ngang)</li>
+                <li>Phả đồ truyền thống &amp; xuất ảnh / PDF khổ lớn</li>
+                <li>Nhập liệu thông minh từ Excel bằng AI</li>
+                <li>Tra cứu &amp; tự động gợi ý xưng hô chuẩn phong tục</li>
+              </ul>
             </div>
 
-            <div className="pub-feature-card">
-              <h3 className="feature-title">Mạng Lưới Liên Họ</h3>
-              <p className="feature-desc">
-                Gắn kết các nhánh họ Nội, Ngoại, Dâu, Rể và Thông gia, dễ dàng chia sẻ thông tin gia tộc nhưng vẫn bảo đảm an toàn riêng tư.
-              </p>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '20px' }}>
+              <h3 style={{ margin: '0 0 12px', fontSize: '16px', fontWeight: 700, color: '#1d4ed8', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
+                Website &amp; Mạng Lưới Dòng Họ
+              </h3>
+              <ul style={{ margin: 0, paddingLeft: '18px', color: '#334155', fontSize: '13.5px', lineHeight: 1.8 }}>
+                <li>Không gian riêng cho từng dòng họ &amp; chi nhánh</li>
+                <li>Kết nối liên họ Nội – Ngoại – Thông gia</li>
+                <li>Phê duyệt đề xuất chỉnh sửa &amp; gia nhập dòng họ</li>
+                <li>Phân quyền chi tiết cho Trưởng tộc &amp; Thành viên</li>
+              </ul>
             </div>
 
-            <div className="pub-feature-card">
-              <h3 className="feature-title">Tra Cứu & Xưng Hô Tự Động</h3>
-              <p className="feature-desc">
-                Tự động xác định thứ bậc và gợi ý cách xưng hô chuẩn phong tục Việt Nam giữa hai người bất kỳ trong dòng họ.
-              </p>
-            </div>
-
-            <div className="pub-feature-card">
-              <h3 className="feature-title">Phòng Thờ Số & Ngày Giỗ</h3>
-              <p className="feature-desc">
-                Thắp hương, dâng hoa tưởng nhớ tổ tiên từ xa, viết lời tri ân và nhận thông báo nhắc nhở ngày giỗ Âm/Dương lịch hàng năm.
-              </p>
-            </div>
-
-            <div className="pub-feature-card">
-              <h3 className="feature-title">Trợ Lý AI Gia Phả</h3>
-              <p className="feature-desc">
-                Trò chuyện thông minh để tìm hiểu lịch sử, gốc tích dòng họ và xem thống kê tổng số con cháu trong gia tộc.
-              </p>
-            </div>
-
-            <div className="pub-feature-card">
-              <h3 className="feature-title">Bảo Mật & Phân Quyền</h3>
-              <p className="feature-desc">
-                An tâm lưu trữ thông tin gia đình với các chế độ bảo mật linh hoạt, chỉ người trong dòng họ mới được xem sơ đồ gia phả chi tiết.
-              </p>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '20px' }}>
+              <h3 style={{ margin: '0 0 12px', fontSize: '16px', fontWeight: 700, color: '#1d4ed8', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
+                Sự Kiện, Thờ Cúng &amp; Quỹ
+              </h3>
+              <ul style={{ margin: 0, paddingLeft: '18px', color: '#334155', fontSize: '13.5px', lineHeight: 1.8 }}>
+                <li>Lịch dòng họ &amp; thông báo sự kiện tập trung</li>
+                <li>Phòng thờ số 3D &amp; dâng hương trực tuyến</li>
+                <li>Bản đồ vị trí mộ phần &amp; chỉ đường</li>
+                <li>Quản lý quỹ dòng họ &amp; minh bạch đóng góp</li>
+              </ul>
             </div>
           </div>
         </section>

@@ -158,17 +158,6 @@ export const ClanCalendarWidget: React.FC<ClanCalendarWidgetProps> = ({
         }
       });
 
-      // Real memorial dates (ngày giỗ) from clan membersList in database
-      membersList.forEach((m) => {
-        const deathMd = parseMonthDay(m.deathDate || m.death_date);
-        if (deathMd && deathMd.month === sMonth && deathMd.day === sDay) {
-          events.push({
-            type: 'memorial',
-            title: `Giỗ: ${m.fullName || m.full_name || 'Thành viên'}`,
-          });
-        }
-      });
-
       list.push({
         date: d,
         inCurrentMonth: d.getMonth() === viewMonth,
@@ -178,7 +167,7 @@ export const ClanCalendarWidget: React.FC<ClanCalendarWidgetProps> = ({
       });
     }
     return list;
-  }, [viewYear, viewMonth, dbEvents, membersList]);
+  }, [viewYear, viewMonth, dbEvents]);
 
   const selectedCell = cells.find((c) => c.key === selectedDateKey) || cells.find((c) => c.inCurrentMonth) || cells[0];
   const todayKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
@@ -190,8 +179,8 @@ export const ClanCalendarWidget: React.FC<ClanCalendarWidgetProps> = ({
         background: '#ffffff',
         borderRadius: '16px',
         border: '1px solid #e2e8f0',
-        padding: '18px 20px',
-        marginBottom: '24px',
+        padding: '12px 14px',
+        marginBottom: '0px',
         boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
       }}
     >
@@ -343,8 +332,8 @@ export const ClanCalendarWidget: React.FC<ClanCalendarWidgetProps> = ({
               type="button"
               onClick={() => setSelectedDateKey(cell.key)}
               style={{
-                minHeight: '64px',
-                padding: '6px 7px',
+                minHeight: '46px',
+                padding: '4px 5px',
                 textAlign: 'left',
                 display: 'flex',
                 flexDirection: 'column',

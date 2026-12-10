@@ -932,3 +932,349 @@ button:disabled,
   padding-bottom: 12px;
   border-bottom: 1.5px solid #111827;
 }
+
+/* === COMMERCIAL WEB APP POLISH (ALL ACTORS & PAGES) === */
+.dashboard-card,
+.admin-card,
+.clan-card,
+.feature-card,
+.stat-card,
+.metric-card,
+.pub-feature-card {
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: none !important;
+}
+
+/* === UX POLISH (ACCESSIBILITY, FOCUS & TABLE HOVER) === */
+button:not(:disabled),
+a[href],
+select:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+table tbody tr {
+  transition: background-color 0.12s ease;
+}
+table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* === FLATTEN INNER-PAGE AI HERO BANNERS (.fa-header) === */
+.fa-header {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #60a5fa !important;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 4.5px #2563eb !important;
+  border-radius: 8px !important;
+  padding: 14px 20px !important;
+  color: #0f172a !important;
+}
+
+/* === UNIFIED 2-BORDER BLUE FRAME + 4 CORNER BRACKETS FOR ALL PAGE CONTAINERS === */
+.fa-header,
+.member-table-card,
+.fa-card,
+.fa-panel,
+.notif-hero-card,
+.tree-toolbar,
+.archive-hero,
+.proposals-hero,
+.my-clans-header,
+.clan-profile-hero,
+.profile-hero,
+.family-events-hero,
+.fund-hero,
+.anniversaries-hero,
+.relationship-hero,
+.clan-ai-hero,
+.burial-hero,
+.worship-hero,
+.admin-hero,
+.admin-header-card,
+.admin-header-banner,
+.network-hero,
+.inlaw-hero,
+.archive-library-card,
+.proposal-list-card,
+.anniversaries-card,
+.relationship-card,
+.clan-ai-card,
+.burial-card,
+.worship-card,
+.admin-table-card,
+.network-card,
+.clan-profile-card,
+.profile-section-card,
+.clan-locations-header,
+.clan-locations-card,
+.cnm-header-card,
+.cnm-table-card,
+.cnm-card,
+.pub-cta-card,
+.pub-feature-card,
+.pub-hero-card,
+.pub-benefit-card,
+.pub-why-card,
+.pub-search-card,
+.pub-search-header,
+.pub-clan-card,
+.pub-features-section > div > div,
+.track-header,
+.act-card,
+.pub-search-box,
+.bp-card,
+.track-card,
+.invite-card,
+.wizard-card,
+.admin-dashboard-header,
+.admin-stat-card,
+.admin-chart-card,
+.admin-analytics-card,
+.admin-services-health-card,
+.admin-operations-section,
+.admin-acc-topbar,
+.admin-acc-card,
+.admin-table-wrapper,
+.admin-panel,
+.platform-admin-card,
+.s6a-page-header,
+.s6a-metric-card,
+.s6a-card,
+.s6a-content-card,
+.s6a-role-panel,
+.s6a-role-detail-card,
+.family-hero-banner,
+.family-hero-stats,
+.family-list-toolbar,
+.family-members-hero,
+.family-members-stats,
+.family-members-panel,
+.links-hero-banner,
+.links-hero-stats,
+.links-list-toolbar,
+.links-table-card,
+.clan-heritage-card,
+.clan-kpi-card,
+.clan-leader-section-card,
+.clan-stat-card,
+.clan-card,
+.notif-tab-content-card,
+.network-overview-banner,
+.network-stat-card,
+.ai-hero-header,
+.sprint-feature-hero,
+.sprint-card,
+.profile-header-card,
+.privacy-header-card,
+.ai-card,
+.ai-actions-bar,
+.ai-header,
+.ai-side-card,
+.audit-banner-card,
+.audit-ai-advisory-card,
+.audit-actions-bar,
+.fa-audit-card,
+.quality-banner-card,
+.quality-health-card,
+.anomaly-card,
+.overview-instruction-card,
+.memorial-hero,
+.memorial-kpis article,
+.memorial-card,
+.event-card,
+.member-donate-card,
+.ancestral-hall-header,
+.memorial-messages-section,
+.hall-state-card,
+.wm-card,
+.rel-finder-banner,
+.rel-person-picker-card,
+.rel-analysis-result-card,
+.rel-guide-card,
+.mfn-card,
+.cnm-content-card,
+.clan-quick-actions-card,
+.personalized-overview-card,
+.my-clans-section,
+.personal-info-card,
+.status-deceased-card,
+.burial-section-card,
+.admin-card,
+.dashboard-section,
+.dashboard-permission-page,
+.tree-toolbar-card,
+.clan-location-card,
+.plan-card,
+.plans-security-guarantee,
+.plans-note-card,
+.wiz-stepper-bar,
+.wiz-form-card,
+.wiz-receipt-card,
+.status-detail-card,
+.pub-family-card,
+.archive-kpis article,
+.proposal-summary-grid article,
+.fund-kpi-grid article,
+.family-fund-page article,
+.family-fund-page > div:last-child,
+.family-events-hero article,
+.family-events-page > div:last-child,
+.hero-kpi-card,
+.fa-stat-card,
+.clan-calendar-widget,
+.upcoming-events-widget,
+.upcoming-events-card,
+.recent-activities-widget,
+.recent-activities-card,
+.dashboard-main-content > section > header:first-child,
+.dashboard-main-content > div > header:first-child,
+.dashboard-sidebar {
+  border: 1px solid #93c5fd !important;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 4.5px #2563eb !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  background-image:
+    linear-gradient(#2563eb, #2563eb),
+    linear-gradient(#2563eb, #2563eb),
+    linear-gradient(#2563eb, #2563eb),
+    linear-gradient(#2563eb, #2563eb),
+    linear-gradient(#2563eb, #2563eb),
+    linear-gradient(#2563eb, #2563eb),
+    linear-gradient(#2563eb, #2563eb),
+    linear-gradient(#2563eb, #2563eb) !important;
+  background-repeat: no-repeat !important;
+  background-size:
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px !important;
+  background-position:
+    6px 6px, 6px 6px,
+    calc(100% - 6px) 6px, calc(100% - 6px) 6px,
+    6px calc(100% - 6px), 6px calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px) !important;
+}
+
+.dashboard-main-content > section > header:first-child h1,
+.dashboard-main-content > div > header:first-child h1,
+.archive-hero h1,
+.proposals-hero h1,
+.my-clans-header h1,
+.clan-profile-hero h1,
+.profile-hero h1,
+.family-events-hero h1,
+.fund-hero h1,
+.anniversaries-hero h1,
+.relationship-hero h1,
+.clan-ai-hero h1,
+.burial-hero h1,
+.worship-hero h1,
+.admin-hero h1,
+.admin-header-banner h1,
+.s6a-page-header h1,
+.family-hero-banner h1,
+.family-members-hero h1,
+.links-hero-banner h1,
+.network-overview-banner h1,
+.ai-hero-header h1,
+.sprint-feature-hero h1,
+.memorial-hero h1,
+.rel-finder-banner h1,
+.network-hero h1,
+.clan-locations-title {
+  color: #0f172a !important;
+}
+
+.dashboard-main-content > section > header:first-child p,
+.dashboard-main-content > div > header:first-child p,
+.archive-hero p,
+.proposals-hero p,
+.my-clans-header p,
+.clan-profile-hero p,
+.profile-hero p,
+.family-events-hero p,
+.fund-hero p,
+.anniversaries-hero p,
+.relationship-hero p,
+.clan-ai-hero p,
+.burial-hero p,
+.worship-hero p,
+.admin-hero p,
+.admin-header-banner p,
+.s6a-page-header p,
+.family-hero-banner p,
+.family-members-hero p,
+.links-hero-banner p,
+.network-overview-banner p,
+.ai-hero-header p,
+.sprint-feature-hero p,
+.memorial-hero p,
+.rel-finder-banner p,
+.network-hero p {
+  color: #64748b !important;
+}
+
+.clan-profile-hero > div {
+  border: none !important;
+  box-shadow: none !important;
+}
+.fa-header h1 {
+  color: #0f172a !important;
+  font-size: 18px !important;
+  margin: 2px 0 4px !important;
+}
+.fa-header p {
+  color: #64748b !important;
+  font-size: 13px !important;
+  margin: 0 !important;
+}
+.fa-eyebrow {
+  color: #b45309 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+.fa-preview-tag {
+  display: none !important;
+}
+
+/* === AUTO PAGE TRANSITION ANIMATION (ALL PAGES) === */
+@keyframes pageFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fa-workspace,
+.clan-overview-hero,
+.pub-features-section {
+  animation: pageFadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* === FULL-WIDTH PAGE LAYOUT (ALL PAGES & ACTORS) === */
+.dashboard-main,
+.dashboard-content,
+.fa-workspace,
+.member-dashboard-container {
+  max-width: 100% !important;
+  width: 100% !important;
+}

@@ -9,6 +9,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { useClanContext } from '../../../context/ClanContext';
 import { fetchMembers } from '../../../services/member.service';
 import { fetchInterClanLinks } from '../../../services/network.service';
+import { fetchServicePlans } from '../../../services/business.service';
 
 export interface MemberDashboardProps {
   userName: string;
@@ -53,6 +54,23 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
   const [familyBranch, setFamilyBranch] = useState<string>(effectiveClanName);
   const [generationLevel, setGenerationLevel] = useState<string>('--');
   const [totalMembers, setTotalMembers] = useState<number>(0);
+  const [servicePlans, setServicePlans] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fallbackPlans = [
+      { plan_id: 'standard', name: 'Gói Tiêu Chuẩn', price_vnd: 99000, max_members: 100, storage_gb: 1 },
+      { plan_id: 'advanced', name: 'Gói Nâng Cao', price_vnd: 299000, max_members: 200, storage_gb: 2, is_popular: true },
+    ];
+    fetchServicePlans()
+      .then((plans) => {
+        if (Array.isArray(plans) && plans.length > 0) {
+          setServicePlans(plans);
+        } else {
+          setServicePlans(fallbackPlans);
+        }
+      })
+      .catch(() => setServicePlans(fallbackPlans));
+  }, []);
   const [linkedFamiliesCount, setLinkedFamiliesCount] = useState<number>(0);
   const [membersList, setMembersList] = useState<any[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -179,35 +197,104 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         linkedFamiliesCount={linkedFamiliesCount}
         lineageType={activeMembership?.lineage_type}
         hasClan={hasClan}
+        onNavigateTab={onNavigateTab}
       />
 
-      <ClanCalendarWidget
-        clanId={effectiveClanId}
-        clanName={familyBranch}
-        membersList={membersList}
-      />
-
-      {/* Khối Thống Kê & Sơ Đồ Cột Chuyên Sâu Cho Trưởng Tộc / Quản Trị Viên */}
-      {isFamilyOwner && hasClan && (
-        <ClanLeaderDashboardSection
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gap: '18px',
+          alignItems: 'start',
+          marginBottom: '20px',
+        }}
+      >
+        <ClanCalendarWidget
+          clanId={effectiveClanId}
           clanName={familyBranch}
-          totalMembers={totalMembers}
           membersList={membersList}
-          onNavigateTab={onNavigateTab}
         />
-      )}
 
-      <div>
-        <div className="dashboard-section-header">
-          <h2 className="dashboard-section-title">Đời Sống & Sự Kiện Gia Tộc</h2>
-          <p className="dashboard-section-subtitle">
-            Theo dõi lịch giỗ tổ, mừng thọ và các cập nhật mới nhất trong gia phả.
-          </p>
-        </div>
-
-        <div className="dashboard-widgets-grid">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <UpcomingEventsWidget events={upcomingEvents} />
           <RecentActivitiesWidget activities={recentActivities} />
+        </div>
+      </div>
+
+      {/* Gói dịch vụ dòng họ */}
+      <div
+        style={{
+          marginTop: '20px',
+          background: '#ffffff',
+          border: '1px solid #93c5fd',
+          boxShadow: '0 0 0 3px #ffffff, 0 0 0 4.5px #2563eb',
+          borderRadius: '8px',
+          padding: '18px 20px',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+          <div>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0f172a' }}>Nâng cấp gói dịch vụ</h3>
+            <p style={{ margin: '2px 0 0', fontSize: '12.5px', color: '#64748b' }}>Mở rộng quy mô thành viên và lưu trữ tư liệu cho dòng họ.</p>
+          </div>
+          <a href="/public/business-plans" style={{ fontSize: '13px', fontWeight: 600, color: '#2563eb', textDecoration: 'none' }}>
+            Xem tất cả gói →
+          </a>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+          {servicePlans.map((plan, idx) => {
+            const priceText = plan.price_vnd ? `${Number(plan.price_vnd).toLocaleString('vi-VN')}đ` : 'Miễn phí';
+            return (
+              <div
+                key={plan.plan_id || plan.id || idx}
+                style={{
+                  position: 'relative',
+                  border: '1.5px solid #2563eb',
+                  borderRadius: '10px',
+                  padding: '20px 18px 16px',
+                  background: '#ffffff',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <div>
+                  <div style={{ textAlign: 'center', marginBottom: '10px' }}>
+                    <span style={{ display: 'inline-block', fontSize: '10px', fontWeight: 800, color: '#ffffff', background: '#2563eb', padding: '3px 10px', borderRadius: '999px', letterSpacing: '0.04em' }}>
+                      KHUYÊN DÙNG CHO DÒNG TỘC
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', textAlign: 'center' }}>
+                    {plan.name || plan.plan_name}
+                  </div>
+                  <div style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', textAlign: 'center', margin: '8px 0 12px' }}>
+                    {priceText} {plan.price_vnd ? <span style={{ fontSize: '12px', fontWeight: 500, color: '#64748b' }}>/ năm</span> : null}
+                  </div>
+                  <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px 12px', fontSize: '12.5px', color: '#334155', lineHeight: 1.7, marginBottom: '14px' }}>
+                    {plan.max_members ? <div><strong>Quy mô:</strong> Tối đa {plan.max_members} Thành viên</div> : null}
+                    {plan.storage_gb ? <div><strong>Dung lượng:</strong> {plan.storage_gb} GB Lưu trữ tư liệu</div> : null}
+                  </div>
+                </div>
+                <a
+                  href="/public/business-plans"
+                  style={{
+                    display: 'block',
+                    textAlign: 'center',
+                    background: '#2563eb',
+                    color: '#ffffff',
+                    padding: '9px 14px',
+                    borderRadius: '8px',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                  }}
+                >
+                  Chọn Gói Này →
+                </a>
+              </div>
+            );
+          })}
         </div>
       </div>
     </>

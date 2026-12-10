@@ -11,8 +11,8 @@ export interface LoadingStateProps {
 }
 
 export const LoadingState: React.FC<LoadingStateProps> = ({
-  message = 'Đang đồng bộ dữ liệu phả hệ dòng tộc...',
-  subMessage = 'Hệ thống đang truy xuất thông tin từ cơ sở dữ liệu gia phả, xin vui lòng chờ trong giây lát...',
+  message = 'Đang tải dữ liệu...',
+  subMessage = '',
   compact = false,
   card = !compact,
   fullPage = false,
