@@ -23,3 +23,4 @@ httpx==0.28.1
 # Worship hall portraits: 512px webp thumbnails (app/services/worship/hall_service.py).
 Pillow==12.3.0
 openpyxl
+python-multipart
