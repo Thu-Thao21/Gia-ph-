@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/SECURITY/PASSWORD_HASH.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """bcrypt hash of the DB login password: credential_metadata.password_hash (Moc M1).
 
 - check_password_policy: THE password policy of the app (Password request type, change-password,

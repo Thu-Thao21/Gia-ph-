@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/UTILS/GMAIL_REGISTRY.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """The Gmail registry rules (Mốc M5): one real Gmail registers ONCE, for any kind of account.
 
 Table gmail_registry (migration 0008): one ACTIVE row per normalized address (partial unique index

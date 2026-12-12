@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/CLAN_ADMIN_USE_CASES.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """System Admin use cases on a clan: activate it, and read it (M???c E, step E7).
 
 POST /admin/clans/{clan_id}/activate: PENDING -> ACTIVE. The activation is the SA's MANUAL CONFIRMATION

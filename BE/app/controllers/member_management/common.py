@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/MEMBER_MANAGEMENT/COMMON.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Common dependencies and helpers for Member and Clan Management."""
 
 from __future__ import annotations

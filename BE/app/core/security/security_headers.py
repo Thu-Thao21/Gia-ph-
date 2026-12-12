@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/SECURITY/SECURITY_HEADERS.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Response security headers (Mốc H1).
 
 - SecurityHeadersMiddleware (pure ASGI): adds X-Content-Type-Options, X-Frame-Options and

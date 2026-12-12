@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/DATA_QUALITY_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Genealogy Data Quality & Anomaly Detection Service for MFGMS-AI (Phase 5).
 
 Provides deterministic audits and AI-powered quality assessment:

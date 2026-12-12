@@ -1,3 +1,8 @@
+/**
+ * CHỨC NĂNG: Trang điều phối chính Dashboard (MVC View Layer)
+ * Liên hệ sơ đồ: CONTEXT.png, MVC_Deployment.png, MODULE VIEW.png
+ * Mục đích: Quản lý activeTab, chuyển đổi màn hình theo vai trò (Trưởng tộc, Thành viên, Admin) và đồng bộ LoadingState.
+ */
 import { LoadingState } from '../../shared/Feedback/LoadingState';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';

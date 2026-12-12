@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/INTER_FAMILY/ROUTER.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Inter-Family Networking & Data Sharing Router Aggregator.
 
 Consolidates modular sub-routers:

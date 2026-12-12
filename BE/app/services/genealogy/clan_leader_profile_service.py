@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/GENEALOGY/CLAN_LEADER_PROFILE_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Service to ensure Clan Leader (Trưởng tộc / Business Owner) has a real Person profile
 in the clan's genealogy tree, linked via PersonAccountLink (Account–Person Link).
 

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/GENEALOGY/ENTITIES.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """M03. Genealogy Model (Data Access & Entity Mapping).
 
 Entities:

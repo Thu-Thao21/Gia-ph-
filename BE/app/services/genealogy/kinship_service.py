@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/GENEALOGY/KINSHIP_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Service for Kinship Naming.
 Determines deterministic Vietnamese kinship terms and forms of address
 between two persons in the genealogy tree.

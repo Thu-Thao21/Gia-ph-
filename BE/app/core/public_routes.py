@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/PUBLIC_ROUTES.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """The ONLY routes that answer without a session (Mốc M2, N-3).
 
 Every other route must authenticate (get_principal / get_principal_allow_restricted /

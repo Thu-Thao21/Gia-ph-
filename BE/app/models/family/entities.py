@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/FAMILY/ENTITIES.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Sprint-1 B2 family models. Source of truth: docs/schema_family.txt (Neon inspect).
 
 Foreign keys to tables that are not mapped yet (persons, branches, ownership_transfers)

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SCHEMAS/COMMON.PY
+# Thuộc phân hệ: Backend / schemas
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Shared Pydantic types for Sprint-1 API contracts (plan section 6 and 8)."""
 
 from __future__ import annotations

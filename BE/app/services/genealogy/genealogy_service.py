@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/GENEALOGY/GENEALOGY_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """C03. Genealogy Service implementation."""
 
 from __future__ import annotations

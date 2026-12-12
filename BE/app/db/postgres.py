@@ -1,3 +1,10 @@
+# ============================================================
+# CHỨC NĂNG: KẾT NỐI DATABASE NEON POSTGRESQL (ASYNC SQLALCHEMY)
+# Mục đích: Khởi tạo AsyncEngine, async_sessionmaker và cung cấp dependency
+#           get_db() quản lý vòng đời phiên làm việc (Session/Transaction).
+# Thuộc phân hệ: Data Access Layer / Database Connection
+# Database: Neon PostgreSQL (kết nối qua DATABASE_URL)
+# ============================================================
 from __future__ import annotations
 
 import asyncio

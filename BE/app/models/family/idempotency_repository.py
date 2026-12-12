@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/FAMILY/IDEMPOTENCY_REPOSITORY.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Database access for `idempotency_keys` (migration 0003). Only flushes: never commits.
 
 Every statement is scoped by (actor_id, endpoint, idempotency_key): the unique index

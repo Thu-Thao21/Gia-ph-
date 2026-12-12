@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/AI/COMMON.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Common helpers, permissions & constants for AI controllers."""
 
 from __future__ import annotations

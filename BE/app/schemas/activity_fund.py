@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SCHEMAS/ACTIVITY_FUND.PY
+# Thuộc phân hệ: Backend / schemas
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Schemas for Module C05: Activity & Fund Controller & Model.
 Theo chuẩn MFGMS-AI Module View (MVC).
 """

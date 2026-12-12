@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/AUTH_ACCESS/USER_ADMIN_USE_CASES.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """User administration use cases (M???c F). Use cases own the transaction.
 
 Lock order for a status change (never reverse it, see

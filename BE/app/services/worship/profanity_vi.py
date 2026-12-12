@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/WORSHIP/PROFANITY_VI.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Danh sach tu thanh/tho tuc tieng Viet dung de loc Loi vieng (khong day du: bo loc AI la lop phu).
 
 Co BA nhom, de tranh chan nham tu binh thuong ("lớn", "buổi", "các", "ngủ yên", "đi" ...):

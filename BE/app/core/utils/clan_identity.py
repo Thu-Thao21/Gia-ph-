@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/UTILS/CLAN_IDENTITY.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Which clan is which (Mốc M5c): the clan key, the soft "looks alike" warnings, and the clan code.
 
 CLAN KEY = name_key + "|" + origin_key, held ONCE (table clan_identity_registry, migration 0010):

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/ERRORS/ERRORS.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """AppError and exception handlers producing the standard error envelope.
 
 {"error": {"code": "...", "message": "...", "request_id": "..."}}

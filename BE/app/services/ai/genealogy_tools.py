@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/GENEALOGY_TOOLS.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Genealogy Database Query Tools for AI Chatbot (MFGMS-AI Phase 3).
 
 Safe, controlled, parameterized queries on Neon DB for genealogy data.

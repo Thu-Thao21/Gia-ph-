@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/PUBLIC_USE_CASES.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Public (Guest) use cases of Business registration (M???c E, step E3): service plans, a new
 registration and tracking by the tracking code. No authentication. Each use case owns its
 transaction; the repositories only flush.

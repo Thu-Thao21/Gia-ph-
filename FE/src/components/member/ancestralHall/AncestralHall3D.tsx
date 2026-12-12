@@ -1,3 +1,8 @@
+/**
+ * CHỨC NĂNG: Không gian thờ cúng 3D (Three.js / React Three Fiber / Drei)
+ * Liên hệ sơ đồ: 07_tho_cung.png
+ * Mục đích: Render phòng thờ số 3D, điều khiển camera (Tiến vào, Lùi ra, Về cửa, Toàn màn hình), thắp hương và hiển thị bài vị.
+ */
 import React, { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';

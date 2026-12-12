@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/UTILS/IDEMPOTENCY.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Idempotency-Key support (M???c E): the header, the request hash, and the claim / complete protocol.
 
 Scope of a key: (the signed-in caller, the endpoint, the key), with a 7-day life (`expires_at`).

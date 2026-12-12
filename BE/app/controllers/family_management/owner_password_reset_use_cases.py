@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/OWNER_PASSWORD_RESET_USE_CASES.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """System Admin use case: issue a NEW temporary password to the Owner of a clan (M???c E6b).
 
 POST /admin/clans/{clan_id}/owner/temporary-password. The Owner exists but has not yet chosen their own

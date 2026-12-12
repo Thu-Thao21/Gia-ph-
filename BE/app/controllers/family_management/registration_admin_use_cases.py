@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/REGISTRATION_ADMIN_USE_CASES.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """System Admin use cases for Business registrations (M???c E, step E4): list, detail, review.
 
 Review (approve or reject) rules:

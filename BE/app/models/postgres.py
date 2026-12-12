@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/POSTGRES.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Compatibility layer mapping old model names to Sprint 1 & Sprint 2 domain models.
 
 All actual models are declared in:

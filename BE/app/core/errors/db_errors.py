@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/ERRORS/DB_ERRORS.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Reading what PostgreSQL says about an error (psycopg diagnostics), without parsing messages."""
 
 from __future__ import annotations

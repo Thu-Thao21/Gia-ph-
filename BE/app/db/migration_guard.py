@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE DB/MIGRATION_GUARD.PY
+# Thuộc phân hệ: Backend / db
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Safety guard for Alembic runs that touch a database (used by alembic/env.py).
 
 A run is allowed only when BOTH hold:

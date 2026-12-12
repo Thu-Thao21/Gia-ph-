@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/GENEALOGY/RELATIONSHIP_PATH_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Service for finding Relationship Paths.
 Uses BFS shortest path on the relationship graph with edge tracking.
 Optimized to prioritize direct lineage (Parent-Child) when path lengths are equal.

@@ -1,3 +1,10 @@
+# ============================================================
+# CHỨC NĂNG: ENTRY POINT KHỞI TẠO BACKEND FASTAPI (MFGMS-AI)
+# Mục đích: Khởi tạo ứng dụng FastAPI, cấu hình Middleware (CORS, RequestId,
+#           Rate Limit, Security Headers, UnhandledError) và gắn toàn bộ Router.
+# Thuộc phân hệ: Core Backend / Application Bootstrap
+# Liên quan: app/core/config.py, app/db/postgres.py, app/controllers/*
+# ============================================================
 import asyncio
 import logging
 import sys

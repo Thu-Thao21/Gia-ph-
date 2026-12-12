@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/ACTIVITY_FUND/NOTIFICATION_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Notification Service for Module C05: Activity & Fund.
 Điều phối và phát thông báo in-app cho toàn hệ thống:
 - Thông báo khi có yêu cầu mới (Gia nhập dòng họ, Đề xuất địa điểm, Đề xuất phả hệ, Yêu cầu liên họ)

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/CONFIG/STARTUP_CHECKS.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Runtime configuration checks (fail closed). Run from the app startup event ONLY.
 
 Not run at import time on purpose: importing app.main, running alembic or starting a

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/REGISTRY.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Import all Sprint-1 ORM models so Alembic sees a single MetaData.
 
 Order matters only for readability: ForeignKey("clans.clan_id") in user_access

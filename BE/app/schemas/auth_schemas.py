@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SCHEMAS/AUTH_SCHEMAS.PY
+# Thuộc phân hệ: Backend / schemas
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 from datetime import datetime
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, EmailStr

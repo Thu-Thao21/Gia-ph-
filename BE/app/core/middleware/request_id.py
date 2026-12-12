@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/MIDDLEWARE/REQUEST_ID.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Request ID middleware (pure ASGI).
 
 - Reuses an incoming X-Request-ID only if it is a safe token (8-128 chars of

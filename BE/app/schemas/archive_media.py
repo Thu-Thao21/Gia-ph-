@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SCHEMAS/ARCHIVE_MEDIA.PY
+# Thuộc phân hệ: Backend / schemas
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Schemas for Module C07: Archive & Media Controller & Model.
 Theo chuẩn MFGMS-AI Module View (MVC).
 """

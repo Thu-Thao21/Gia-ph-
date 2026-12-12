@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/WORSHIP_SPACE/ROUTER.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """C06. Worship Space Controller.
 
 Handles worship spaces, altars, memorials, burial sites, and clan location management.

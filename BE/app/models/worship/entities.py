@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/WORSHIP/ENTITIES.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Worship Space Domain Models (M05).
 
 Defines entities for altars, worship records, memorials, rituals, burial sites, and clan locations.

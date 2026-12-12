@@ -1,3 +1,8 @@
+/**
+ * CHỨC NĂNG: Bản đồ & Địa điểm Dòng họ / Mộ phần (MapLibre GL)
+ * Liên hệ sơ đồ: MODULE VIEW.png
+ * Mục đích: Hiển thị bản đồ vị trí Nhà thờ tổ, Từ đường, Khu mộ phần và quản lý đề xuất tọa độ.
+ */
 import { LoadingState } from '../../shared/Feedback/LoadingState';
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';

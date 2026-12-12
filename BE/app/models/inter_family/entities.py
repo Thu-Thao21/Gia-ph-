@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/INTER_FAMILY/ENTITIES.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Entities for Inter-Family Linking and Sharing (FR-BO-53..57, FR-BO-77)."""
 
 from __future__ import annotations

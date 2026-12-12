@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE DB/FINGERPRINT.PY
+# Thuộc phân hệ: Backend / db
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Fingerprint of the database a DATABASE_URL points to.
 
 The fingerprint is the first 8 hex characters of sha256("<host>/<database>"). It lets a person

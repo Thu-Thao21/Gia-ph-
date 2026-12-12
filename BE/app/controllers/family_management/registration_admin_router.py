@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/REGISTRATION_ADMIN_ROUTER.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """System Admin routes for Business registrations (api_contract.md section 4). Mounted under
 /api/v1. System Admin only: anyone else gets 403 (authorization runs before the path, query,
 header or body is validated). NOT rate limited: these are authenticated administrator endpoints.

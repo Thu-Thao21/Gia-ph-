@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/CHATBOT_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Hybrid AI Chatbot Service for MFGMS-AI (Phase 3 & Ego Identity Awareness).
 
 Integrates Gemini 3.5 Flash Lite with PostgreSQL Neon DB genealogy data.

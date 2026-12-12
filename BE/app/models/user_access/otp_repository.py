@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/USER_ACCESS/OTP_REPOSITORY.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Table email_otp_challenges (migration 0007, Mốc M5-1). Hashes only: see app.core.utils.otp_service."""
 
 from __future__ import annotations

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/ACTIVITY_FUND/ENTITIES.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Activity & Fund Domain Models (M04).
 
 Defines entities for family activities, announcements, events, funds, contributions,

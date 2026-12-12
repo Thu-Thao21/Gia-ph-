@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SCHEMAS/WORSHIP_HALL.PY
+# Thuộc phân hệ: Backend / schemas
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Schemas cho Phong tho 3D (ban tho, tang, bai vi, thap huong, Loi vieng).
 
 JSON dung camelCase (alias), code Python dung snake_case. Loi vieng = BLESSING trong code/API.

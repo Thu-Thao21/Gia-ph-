@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/INTER_FAMILY/REPOSITORY.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Queries of the inter-family network (links between clans). Mốc M2b.
 
 Only data access; WHO may see or change what is decided in controllers/inter_family/router.py.

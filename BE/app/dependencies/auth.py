@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE DEPENDENCIES/AUTH.PY
+# Thuộc phân hệ: Backend / dependencies
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Authentication dependency: application session -> Principal (plan section 5).
 
 Every request:

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/EXCEL_ACCOUNT_PROVISIONING.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Dịch vụ cấp tài khoản hàng loạt khi Trưởng tộc import thành viên từ file Excel.
 
 Chức năng:

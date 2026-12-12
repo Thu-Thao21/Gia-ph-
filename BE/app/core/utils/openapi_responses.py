@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/UTILS/OPENAPI_RESPONSES.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Shared OpenAPI `responses=` metadata (documentation only, no behaviour change).
 
 Every error status is documented with the real envelope (ErrorResponse) and the list of

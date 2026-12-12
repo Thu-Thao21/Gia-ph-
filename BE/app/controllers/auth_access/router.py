@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/AUTH_ACCESS/ROUTER.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Auth routes (api_contract.md section 3). Mounted under /api/v1.
 
 One way in: POST /auth/login (password checked in the DB, Mốc M1). There is no Firebase

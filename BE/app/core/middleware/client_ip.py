@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/MIDDLEWARE/CLIENT_IP.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """The IP address of the caller, for rate limiting (M???c E, step E3).
 
 Default: the address of the TCP peer, and X-Forwarded-For is IGNORED. The header is written

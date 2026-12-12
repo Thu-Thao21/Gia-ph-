@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/WORSHIP_HALL/ROUTER.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """C06b. Worship Hall Controller: phong tho 3D (ban tho, tang, bai vi, thap huong, Loi vieng).
 
 Duong dan /families/{clan_id}/worship/... Nghiep vu o app/services/worship/hall_service.py; router chi noi dependency.

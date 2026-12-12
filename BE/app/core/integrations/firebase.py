@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/INTEGRATIONS/FIREBASE.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Firebase Authentication adapter (M???c D). Fail closed.
 
 - ID tokens are verified only by the Admin SDK: RS256 signature against Google's

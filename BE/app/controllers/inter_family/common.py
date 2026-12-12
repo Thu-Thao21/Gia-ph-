@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/INTER_FAMILY/COMMON.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Inter-Family Networking & Data Sharing Router (FR-BO-53..57, FR-BO-77).
 
 Access (Mốc M2b). Every route needs a session; the caller's clans are the clans they are an

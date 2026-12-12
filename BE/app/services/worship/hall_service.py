@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/WORSHIP/HALL_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Phong tho 3D: ban tho, tang bai vi, anh, thap huong va Loi vieng moi ngay mot lan, chuoi ngay.
 
 Quy tac nghiep vu (xem docs cua nhiem vu):

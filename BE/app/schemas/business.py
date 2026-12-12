@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SCHEMAS/BUSINESS.PY
+# Thuộc phân hệ: Backend / schemas
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Business registration / clan provisioning contracts (plan section 7, 8).
 
 Never exposed: tracking_code_hash, attachment storage_key, raw ORM rows.

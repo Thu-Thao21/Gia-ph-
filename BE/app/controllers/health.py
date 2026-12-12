@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/HEALTH.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Health probes (Mốc M7). Public (app.core.public_routes), fast, and they say nothing sensitive:
 no version, no host, no database name, no error text.
 

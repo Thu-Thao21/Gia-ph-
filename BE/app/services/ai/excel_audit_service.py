@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/EXCEL_AUDIT_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Excel Pre-import Quality Audit & AI Advisory Service for MFGMS-AI (Phase 6).
 
 Inspects, validates, cross-checks, and audits genealogy Excel files before Neon DB commit:

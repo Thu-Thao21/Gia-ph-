@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/PROVISIONING_STATE.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """The state machine of an Owner provisioning job (M???c E6): pure functions, no database.
 
     PENDING --claim--> RUNNING --ok--> SUCCEEDED (final)

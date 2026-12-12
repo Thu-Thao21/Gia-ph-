@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/SECURITY/PASSWORDS.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """The temporary password of a new Owner (M???c E6).
 
 16 characters from `secrets`: at least one upper-case letter, one lower-case letter and one digit

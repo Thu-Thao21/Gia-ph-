@@ -1,3 +1,8 @@
+/**
+ * CHỨC NĂNG: Tra cứu quan hệ & Cách xưng hô tiếng Việt
+ * Liên hệ sơ đồ: 09_gia_pha.png
+ * Mục đích: Tính khoảng cách thế hệ, nhánh nội/ngoại giữa 2 thành viên và gợi ý cách xưng hô chuẩn phong tục.
+ */
 import { EmptyState } from '../../../shared/Feedback/EmptyState';
 import { LoadingState } from '../../../shared/Feedback/LoadingState';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';

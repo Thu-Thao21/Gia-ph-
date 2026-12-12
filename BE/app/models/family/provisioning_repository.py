@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE MODELS/FAMILY/PROVISIONING_REPOSITORY.PY
+# Thuộc phân hệ: Backend / models
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Database access for `provisioning_jobs` (migration 0003). Only flushes: never commits.
 
 A job is the durable record of "create the Owner account": a Firebase user and a set of rows that

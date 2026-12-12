@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/UTILS/IMAGE_VALIDATION.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Uploaded images (a clan logo, Mốc M5c): the type is decided by the CONTENT, never by the file name
 or the Content-Type the client sends.
 

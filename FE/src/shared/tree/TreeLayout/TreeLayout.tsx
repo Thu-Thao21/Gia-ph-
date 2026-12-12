@@ -1,3 +1,8 @@
+/**
+ * CHỨC NĂNG: Giao diện Cây Gia Phả Trực Hệ & Chế độ Ego-Centric 4 đời
+ * Liên hệ sơ đồ: 09_gia_pha.png, 02_lien_ket_va_chia_se.png
+ * Mục đích: Gọi API cây gia phả, áp dụng treeLayoutAlgorithm.ts, hỗ trợ Zoom/Pan, lọc thế hệ và xem liên họ.
+ */
 import React, { useEffect, useState } from 'react';
 import { LoadingState } from '../../Feedback/LoadingState';
 import { useAuth } from '../../../context/AuthContext';

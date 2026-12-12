@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/KINSHIP_EXPLAINER.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """AI Kinship Explainer Service for MFGMS-AI (Phase 4).
 
 Combines deterministic graph traversal (RelationshipPathService + KinshipService)

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/AUTH_ACCESS/USE_CASES.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Auth use cases (Mốc D, Mốc M1). Use cases own the transaction.
 
 The DB is the only way in: POST /auth/login checks credential_metadata.password_hash (bcrypt)

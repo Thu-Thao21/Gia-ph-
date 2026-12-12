@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/OWNER_ADMIN_ROUTER.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """System Admin routes for the Owner of a clan (api_contract.md section 4, M???c E6a). Mounted under
 /api/v1. System Admin only: anyone else gets 403 (authorization runs before the path, header or body
 is validated). NOT rate limited: authenticated administrator endpoints.

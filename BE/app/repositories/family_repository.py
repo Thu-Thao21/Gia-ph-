@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE REPOSITORIES/FAMILY_REPOSITORY.PY
+# Thuộc phân hệ: Backend / repositories
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 import uuid
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession

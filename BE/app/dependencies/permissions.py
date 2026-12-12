@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE DEPENDENCIES/PERMISSIONS.PY
+# Thuộc phân hệ: Backend / dependencies
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Authorization policy (plan section 9). Default deny.
 
 authorize(principal, action, scope) re-reads roles, membership, ownership and

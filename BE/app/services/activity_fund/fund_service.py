@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/ACTIVITY_FUND/FUND_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Fund, Bank Account, Donation and Manual Verification Service (Module C05).
 
 Triển khai nghiệp vụ Quản lý Quỹ, Tài khoản ngân hàng / QR, Đóng góp và Xác nhận thủ công

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE REPOSITORIES/ACCESS_REPOSITORY.PY
+# Thuộc phân hệ: Backend / repositories
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 from __future__ import annotations
 
 import uuid

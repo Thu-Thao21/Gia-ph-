@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/CONTEXT_FILTER.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """AI Context Filter Service (MFGMS-AI Phase 2).
 
 Enforces Privacy-by-Design, Tenant Isolation, and Person-Level Consent:

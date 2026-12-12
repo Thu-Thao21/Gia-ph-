@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/BIOGRAPHY_SUMMARIZER.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """AI Biography Summarizer Service for MFGMS-AI (Phase 4).
 
 Generates grounded, respectful biographical summaries of ancestors and persons from family records.

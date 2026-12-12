@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/INTEGRATIONS/FIREBASE_PASSWORD_RESET.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Firebase Auth REST: the password-reset code from the e-mail link (Mốc M4).
 
 Endpoint (Identity Toolkit v1, "Firebase Auth REST API"):

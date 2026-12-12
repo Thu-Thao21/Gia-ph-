@@ -1,3 +1,13 @@
+/**
+ * CHỨC NĂNG: Thuật toán bố cục Cây Gia Phả Trực Hệ (Family Tree Layout Algorithm)
+ *
+ * Mục đích:
+ * Tính toán tọa độ (X, Y) cho từng node thành viên, cặp vợ chồng (LayoutUnit)
+ * và đường nối phả hệ (BusGroup) theo chiều dọc hoặc ngang, tránh chồng lấn.
+ *
+ * Input: Danh sách node cây gia phả (ErgoTreeNode) và tùy chọn (TreeLayoutOptions).
+ * Output: Cây LayoutUnit đã tính tọa độ và danh sách đường nối BusGroup.
+ */
 import type { ErgoTreeNode } from '../../types/tree';
 
 export type TreeDirection = 'vertical' | 'horizontal';

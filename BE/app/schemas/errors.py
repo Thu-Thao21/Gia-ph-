@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SCHEMAS/ERRORS.PY
+# Thuộc phân hệ: Backend / schemas
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Error envelope and error codes (plan section 6, "Quy ?????c validation v?? l???i").
 
 Envelope: {"error": {"code": "...", "message": "...", "request_id": "...", "details": {...}?}}

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/AI/SMART_EXCEL_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """AI Smart Excel Import & Heuristic Graph Reconstruction Service for MFGMS-AI.
 
 Allows Clan Admin and Family Admin to upload ANY arbitrary Excel file without

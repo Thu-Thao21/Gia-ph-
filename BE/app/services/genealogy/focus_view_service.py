@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/GENEALOGY/FOCUS_VIEW_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Service for Ego-centric / Focus View (3 generations: -1, 0, +1).
 
 Uses generation- and direction-constrained traversal:

@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/WORSHIP/HALL_HELPERS.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Các hàm tiện ích thuần, hằng số, kiểm duyệt lời viếng và phân quyền xem Phòng thờ 3D.
 
 Tách riêng khỏi WorshipHallService để file gọn nhẹ, dễ đọc và dễ kiểm thử đơn vị.

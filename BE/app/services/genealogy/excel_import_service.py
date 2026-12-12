@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE SERVICES/GENEALOGY/EXCEL_IMPORT_SERVICE.PY
+# Thuộc phân hệ: Backend / services
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Excel Import and Template Generation Service for Multi-Family Genealogy (MFGMS-AI).
 
 Adheres strictly to the Person - User separation paradigm:

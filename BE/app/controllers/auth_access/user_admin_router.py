@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/AUTH_ACCESS/USER_ADMIN_ROUTER.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """User administration routes (api_contract.md section 4). Mounted under /api/v1.
 
 Every route is guarded by require_action: restricted sessions are rejected, the actor's

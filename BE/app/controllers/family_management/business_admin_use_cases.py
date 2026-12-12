@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/BUSINESS_ADMIN_USE_CASES.PY
+# Thuộc phân hệ: Backend / controllers
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """System Admin use case: create the Business (clan) of an APPROVED registration (M???c E, step E5).
 
 POST /admin/business-registrations/{id}/business, Idempotency-Key required. In ONE transaction:

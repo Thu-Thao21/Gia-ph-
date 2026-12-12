@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/UTILS/OTP_SERVICE.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """E-mail OTP proving a real Gmail address (registration). Mốc M5-1.
 
 State lives in the database (email_otp_challenges, migration 0007), never in process memory: it

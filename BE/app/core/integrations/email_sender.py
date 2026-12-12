@@ -1,3 +1,8 @@
+# ============================================================
+# CHỨC NĂNG: MODULE CORE/INTEGRATIONS/EMAIL_SENDER.PY
+# Thuộc phân hệ: Backend / core
+# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# ============================================================
 """Outgoing e-mail over SMTP: the temporary password of an Owner (Mục E6) and the password-reset link
 (Mốc M4b).
 
