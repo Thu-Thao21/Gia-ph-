@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/MEMBER_MANAGEMENT/CLAN_PROFILE_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API xem và cập nhật hồ sơ, lịch sử, từ đường của dòng họ.
 # ============================================================
 from __future__ import annotations
 
@@ -155,6 +155,7 @@ async def get_clan_profile(
 
 
 @router.put("/families/{family_id}/profile")
+# CHỨC NĂNG: Cập nhật hồ sơ dòng họ: Kiểm tra quyền và cập nhật thông tin lịch sử/từ đường
 async def update_clan_profile(
     family_id: str,
     data: ClanProfileUpdate,

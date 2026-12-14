@@ -155,6 +155,7 @@ class GenealogyService:
         )
         return [self._to_person_response(person) for person in persons]
 
+    # CHỨC NĂNG: Thêm thành viên mới vào cây gia phả và tự động tạo bản ghi self-reference (depth=0) trong PERSON_CLOSURE
     async def create_person(
         self, family_id: str, data: PersonCreate, account: Account
     ) -> PersonResponse:
@@ -287,6 +288,7 @@ class GenealogyService:
             await self.db.rollback()
             raise
 
+    # CHỨC NĂNG: Thêm quan hệ cha-con hoặc vợ-chồng, kiểm tra chống tự liên kết/chu trình và cập nhật bảng PERSON_CLOSURE
     async def create_relationship(
         self, family_id: str, data: RelationshipCreate, account: Account
     ) -> RelationshipResponse:
@@ -516,6 +518,7 @@ class GenealogyService:
             for item in descendants
         ]
 
+    # CHỨC NĂNG: Xem cây gia phả: Lấy danh sách thành viên và quan hệ để trả nodes/edges cho Frontend
     async def get_tree_data(
         self,
         family_id: str,
@@ -655,6 +658,7 @@ class GenealogyService:
             maxDepth=depth,
         )
 
+    # CHỨC NĂNG: Tính xưng hô: Tìm đường đi (BFS) và áp dụng quy tắc Kinship xác định cách gọi
     async def calculate_relationship(
         self,
         family_id: str,

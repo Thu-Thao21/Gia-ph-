@@ -185,10 +185,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
   const controlsReady = !mapError;
 
-  // Vệ tinh chỉ có khi nền thật là MapTiler — nếu đổi (hoặc bị chuyển sang OpenFreeMap giữa chừng) mà đang chọn
-  // vệ tinh thì quay lại "Bản đồ" để không kẹt ở một lựa chọn không còn tác dụng.
+  // Mặc định luôn dùng bản đồ Vệ tinh khi nền MapTiler hỗ trợ
   useEffect(() => {
-    if (!satelliteAvailable && mapKind === 'satellite') setMapKind('map');
+    if (satelliteAvailable && mapKind !== 'satellite') setMapKind('satellite');
+    else if (!satelliteAvailable && mapKind === 'satellite') setMapKind('map');
   }, [satelliteAvailable, mapKind, setMapKind]);
 
   const toggleCategory = useCallback((category: MapPointCategory) => {
@@ -615,27 +615,6 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         <div ref={containerRef} className="wm-canvas" />
 
         {!mapError && <MapTilerLogo basemap={basemap} />}
-
-        {!mapError && satelliteAvailable && (
-          <div className="wm-kind-toggle" role="group" aria-label="Kiểu nền bản đồ">
-            <button
-              type="button"
-              className={mapKind === 'map' ? 'is-active' : ''}
-              aria-pressed={mapKind === 'map'}
-              onClick={() => setMapKind('map')}
-            >
-              Bản đồ
-            </button>
-            <button
-              type="button"
-              className={mapKind === 'satellite' ? 'is-active' : ''}
-              aria-pressed={mapKind === 'satellite'}
-              onClick={() => setMapKind('satellite')}
-            >
-              Vệ tinh
-            </button>
-          </div>
-        )}
 
         {loading && !hasPoints && (
           <div className="wm-overlay wm-overlay-skeleton" aria-hidden="true">

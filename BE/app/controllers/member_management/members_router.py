@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/MEMBER_MANAGEMENT/MEMBERS_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API quản lý danh sách và hồ sơ chi tiết thành viên trong dòng họ.
 # ============================================================
 from __future__ import annotations
 
@@ -330,6 +330,7 @@ class MemberRelocateRequest(BaseModel):
 
 
 @router.post("/members", status_code=status.HTTP_201_CREATED, dependencies=[Depends(get_current_account)])
+# CHỨC NĂNG: Thêm thành viên: Kiểm tra quyền, validate dữ liệu và lưu thành viên mới
 async def create_member(
     data: MemberCreateRequest,
     db: AsyncSession = Depends(get_db),

@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/PUBLIC_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API công khai: xem gói dịch vụ, gửi đơn đăng ký dòng họ mới và tra cứu trạng thái đơn.
 # ============================================================
 """Public (Guest) routes of Business registration (api_contract.md section 4). Mounted under
 /api/v1. No authentication: a Bearer header, if sent, is ignored.
@@ -61,6 +61,9 @@ async def list_service_plans(
         ErrorCode.DUPLICATE_RESOURCE, ErrorCode.VALIDATION_ERROR, ErrorCode.RATE_LIMITED, *BASE
     ),
 )
+# CHỨC NĂNG: Tiếp nhận đơn đăng ký tạo dòng họ mới từ khách (Public)
+# Input: BusinessRegistrationCreateRequest (thông tin dòng họ, người đại diện, gói dịch vụ)
+# Output: Hồ sơ đăng ký ở trạng thái chờ duyệt kèm mã theo dõi
 async def create_registration(
     body: BusinessRegistrationCreateRequest,
     request: Request,

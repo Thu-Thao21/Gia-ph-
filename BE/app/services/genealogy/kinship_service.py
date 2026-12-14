@@ -54,6 +54,7 @@ class KinshipService:
         return None
 
     @classmethod
+    # CHỨC NĂNG: Tính xưng hô (Rule-based): Tính khoảng cách thế hệ, nhánh nội/ngoại và trả về cách xưng hô tiếng Việt
     def calculate_kinship(
         cls,
         from_person: Any,

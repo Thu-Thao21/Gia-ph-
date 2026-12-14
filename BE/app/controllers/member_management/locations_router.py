@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/MEMBER_MANAGEMENT/LOCATIONS_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API quản lý, đề xuất và phê duyệt tọa độ nhà thờ tổ, mộ phần trên bản đồ.
 # ============================================================
 from __future__ import annotations
 
@@ -684,6 +684,7 @@ async def submit_location_proposal(
 
 
 @router.put("/families/{family_id}/location-proposals/{proposal_id}/review")
+# CHỨC NĂNG: Duyệt vị trí mộ/địa điểm: Kiểm quyền, duyệt đề xuất và cập nhật tọa độ
 async def review_location_proposal(
     family_id: str,
     proposal_id: str,

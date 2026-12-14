@@ -90,6 +90,8 @@ class AccessService:
                 detail="System administrator access is required",
             )
 
+    # CHỨC NĂNG: Kiểm tra quyền thao tác của người dùng trong một dòng họ (RBAC + Multi-tenant)
+    # Mục đích: Xác minh user có vai trò hợp lệ (Trưởng tộc, Family Admin được ủy quyền, hoặc Thành viên) trên clan_id tương ứng; ném 403 Forbidden nếu không đủ quyền.
     async def require_family_permission(
         self,
         account: Account,

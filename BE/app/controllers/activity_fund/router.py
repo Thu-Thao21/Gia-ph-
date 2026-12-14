@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/ACTIVITY_FUND/ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API quản lý sự kiện, ngày giỗ, thông báo, quỹ dòng họ và xác minh đóng góp.
 # ============================================================
 """C05. Activity & Fund Controller.
 
@@ -272,6 +272,7 @@ async def list_user_notifications(
 
 
 @router.put("/notifications/{notification_id}/read")
+# CHỨC NĂNG: Đọc thông báo: Cập nhật trạng thái đã đọc cho thông báo của người dùng
 async def mark_notification_read(
     notification_id: str,
     db: AsyncSession = Depends(get_db),
@@ -718,4 +719,77 @@ async def serve_uploaded_file(
     media_type = media_type_map.get(ext, "application/octet-stream")
 
     return FileResponse(file_path, media_type=media_type, headers=SAFE_SERVE_HEADERS)
+
+
+# ============================================================
+# SỰ KIỆN & NGÀY GIỖ DÒNG HỌ (LƯU TRỰC TIẾP VÀO NEON POSTGRESQL)
+# ============================================================
+class ClanEventsStorePayload(BaseModel):
+    items: List[dict]
+
+
+async def _ensure_events_store_table(db: AsyncSession) -> None:
+    from sqlalchemy import text
+    await db.execute(text("""
+        CREATE TABLE IF NOT EXISTS clan_events_store (
+            clan_id UUID NOT NULL,
+            kind VARCHAR(32) NOT NULL,
+            payload_json TEXT NOT NULL DEFAULT '[]',
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            PRIMARY KEY (clan_id, kind)
+        )
+    """))
+
+
+@router.get("/families/{family_id}/events-store")
+async def get_clan_events_store(
+    family_id: str,
+    kind: str = "events",
+    db: AsyncSession = Depends(get_db),
+    account: Account = Depends(get_current_account),
+):
+    """Lấy danh sách Sự kiện (events) hoặc Ngày giỗ (memorials) từ Neon PostgreSQL."""
+    import json
+    from sqlalchemy import text
+    if kind not in ("events", "memorials"):
+        raise HTTPException(status_code=400, detail="kind phải là 'events' hoặc 'memorials'")
+    clan_id = _family_uuid(family_id)
+    await _ensure_events_store_table(db)
+    row = (await db.execute(
+        text("SELECT payload_json FROM clan_events_store WHERE clan_id = :cid AND kind = :k"),
+        {"cid": clan_id, "k": kind},
+    )).fetchone()
+    if not row or not row[0]:
+        return {"items": []}
+    try:
+        return {"items": json.loads(row[0])}
+    except Exception:
+        return {"items": []}
+
+
+@router.put("/families/{family_id}/events-store")
+async def save_clan_events_store(
+    family_id: str,
+    body: ClanEventsStorePayload,
+    kind: str = "events",
+    db: AsyncSession = Depends(get_db),
+    account: Account = Depends(get_current_account),
+):
+    """Lưu danh sách Sự kiện (events) hoặc Ngày giỗ (memorials) xuống Neon PostgreSQL."""
+    import json
+    from sqlalchemy import text
+    if kind not in ("events", "memorials"):
+        raise HTTPException(status_code=400, detail="kind phải là 'events' hoặc 'memorials'")
+    clan_id = _family_uuid(family_id)
+    await _ensure_events_store_table(db)
+    payload_str = json.dumps(body.items, ensure_ascii=False)
+    await db.execute(text("""
+        INSERT INTO clan_events_store (clan_id, kind, payload_json, updated_at)
+        VALUES (:cid, :k, :p, NOW())
+        ON CONFLICT (clan_id, kind)
+        DO UPDATE SET payload_json = EXCLUDED.payload_json, updated_at = NOW()
+    """), {"cid": clan_id, "k": kind, "p": payload_str})
+    await db.commit()
+    return {"items": body.items}
+
 

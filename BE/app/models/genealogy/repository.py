@@ -219,6 +219,7 @@ class GenealogyRepository:
             {"person_id": str(person_id), "family_id": str(family_id)},
         )
 
+    # CHỨC NĂNG: Closure Table: Cập nhật toàn bộ đường đi (ancestor, descendant, depth) khi thêm quan hệ cha-con
     async def rebuild_closure_for_parent_child(
         self, parent_id: str, child_id: str, family_id: str
     ) -> None:
@@ -282,6 +283,7 @@ class GenealogyRepository:
         )
         return result.scalar_one_or_none() or 0
 
+    # CHỨC NĂNG: Tìm tổ tiên: Truy vấn bảng PERSON_CLOSURE theo descendant_id
     async def get_ancestors(self, person_id: str, family_id: str) -> List[dict]:
         result = await self.db.execute(
             select(Person, PersonClosure.depth)
@@ -295,6 +297,7 @@ class GenealogyRepository:
         )
         return [{"person": row[0], "depth": row[1]} for row in result.all()]
 
+    # CHỨC NĂNG: Tìm hậu duệ: Truy vấn bảng PERSON_CLOSURE theo ancestor_id
     async def get_descendants(self, person_id: str, family_id: str) -> List[dict]:
         result = await self.db.execute(
             select(Person, PersonClosure.depth)

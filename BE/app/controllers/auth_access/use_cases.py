@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/AUTH_ACCESS/USE_CASES.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: Xử lý nghiệp vụ đăng nhập (bcrypt/Firebase), tạo session token và đặt lại mật khẩu.
 # ============================================================
 """Auth use cases (Mốc D, Mốc M1). Use cases own the transaction.
 
@@ -200,6 +200,7 @@ def _session_response(
 # ----- POST /auth/login -----
 
 
+# CHỨC NĂNG: Đăng nhập: Kiểm tra mật khẩu/Firebase, kiểm tra trạng thái tài khoản và tạo session token
 async def login(
     *,
     db: UnitOfWork,
@@ -647,6 +648,7 @@ RESET_CODE_INVALID_MESSAGE = (
 RESET_CODE_EXPIRED_MESSAGE = "Liên kết đặt lại mật khẩu đã hết hạn. Vui lòng yêu cầu liên kết mới."
 
 
+# CHỨC NĂNG: Quên mật khẩu: Xác minh mã/token đặt lại và cập nhật mật khẩu mới
 async def confirm_password_reset(
     *,
     db: UnitOfWork,

@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/CLAN_JOIN_USE_CASES.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: Nghiệp vụ gửi và phê duyệt yêu cầu xin gia nhập dòng họ của thành viên.
 # ============================================================
 from __future__ import annotations
 
@@ -176,6 +176,7 @@ async def search_public_clans(
     return results
 
 
+# CHỨC NĂNG: Gia nhập dòng họ: Gửi yêu cầu xin gia nhập dòng họ (PENDING)
 async def create_clan_join_request(
     db: AsyncSession, principal: Principal, body: ClanJoinRequestCreate
 ) -> ClanJoinRequest:
@@ -431,6 +432,7 @@ async def format_request_response(db: AsyncSession, req: ClanJoinRequest) -> Cla
     )
 
 
+# CHỨC NĂNG: Duyệt gia nhập: Trưởng tộc/Admin xét duyệt yêu cầu và tạo membership + liên kết hồ sơ
 async def review_clan_join_request(
     db: AsyncSession,
     principal: Principal,

@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/GENEALOGY/ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API quản lý cây gia phả: thêm/sửa/xóa người, quan hệ, chi nhánh, xem cây và tính xưng hô.
 # ============================================================
 from __future__ import annotations
 
@@ -261,6 +261,7 @@ async def list_branches(
 
 
 @router.post("/branches", status_code=status.HTTP_201_CREATED)
+# CHỨC NĂNG: Tạo chi nhánh: Kiểm tra quyền, xác định dòng họ và tạo branch mới
 async def create_branch(
     family_id: str,
     data: BranchCreate,

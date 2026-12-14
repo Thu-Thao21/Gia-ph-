@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/OWNER_PROVISIONING_USE_CASES.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: Nghiệp vụ tự động khởi tạo dòng họ mới và tài khoản Trưởng tộc khi đơn được duyệt.
 # ============================================================
 """System Admin use cases: create the Owner of a clan through Firebase, and read a job (M???c E6a).
 

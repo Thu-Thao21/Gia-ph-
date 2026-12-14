@@ -47,6 +47,7 @@ class FocusViewService:
         return p1, p2, rtype, edge_id
 
     @classmethod
+    # CHỨC NĂNG: Ego-Centric: Lấy người trung tâm và trích xuất cây con (cha mẹ, vợ/chồng, con cháu)
     def extract_focus_subgraph(
         cls,
         ego_id: str,

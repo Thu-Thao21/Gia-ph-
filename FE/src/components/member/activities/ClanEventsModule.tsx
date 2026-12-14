@@ -13,7 +13,9 @@ import {
   type FamilyEventRecord,
   type MemorialRecord,
 } from '../../../types/clanActivity.types';
-import { useLocalPreviewState } from '../../../features/familyAdmin/useLocalPreviewState';
+import { useAuth } from '../../../context/AuthContext';
+import { useClanContext } from '../../../context/ClanContext';
+import apiClient from '../../../api/axios';
 import './ClanEventsModule.css';
 
 // ===== DEFAULT DATA SEED (KHÔNG DÙNG DỮ LIỆU GIẢ/MOCK) =====
@@ -90,9 +92,51 @@ export const ClanEventsModule: React.FC<ClanEventsModuleProps> = ({
     if (initialTab) setActiveTab(initialTab);
   }, [initialTab]);
 
-  // Data persistence via localStorage
-  const [events, setEvents] = useLocalPreviewState<FamilyEventRecord[]>('events', DEFAULT_EVENTS);
-  const [memorials, setMemorials] = useLocalPreviewState<MemorialRecord[]>('memorials', DEFAULT_MEMORIALS);
+  const { account } = useAuth();
+  const { activeClanId } = useClanContext();
+  const effectiveClanId = activeClanId || account?.clan_id || account?.memberships?.[0]?.clan_id || '';
+
+  // Data persistence via Neon PostgreSQL API
+  const [events, setEventsState] = useState<FamilyEventRecord[]>(DEFAULT_EVENTS);
+  const [memorials, setMemorialsState] = useState<MemorialRecord[]>(DEFAULT_MEMORIALS);
+
+  useEffect(() => {
+    if (!effectiveClanId) return;
+    let cancelled = false;
+    Promise.all([
+      apiClient.get(`/families/${effectiveClanId}/events-store`, { params: { kind: 'events' } }).catch(() => ({ data: { items: [] } })),
+      apiClient.get(`/families/${effectiveClanId}/events-store`, { params: { kind: 'memorials' } }).catch(() => ({ data: { items: [] } })),
+    ]).then(([evRes, memRes]) => {
+      if (cancelled) return;
+      if (Array.isArray(evRes.data?.items)) setEventsState(evRes.data.items);
+      if (Array.isArray(memRes.data?.items)) setMemorialsState(memRes.data.items);
+    });
+    return () => { cancelled = true; };
+  }, [effectiveClanId]);
+
+  const setEvents = (updater: FamilyEventRecord[] | ((prev: FamilyEventRecord[]) => FamilyEventRecord[])) => {
+    setEventsState((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      if (effectiveClanId) {
+        apiClient.put(`/families/${effectiveClanId}/events-store`, { items: next }, { params: { kind: 'events' } }).catch((err) => {
+          console.error('Lỗi lưu sự kiện vào DB:', err);
+        });
+      }
+      return next;
+    });
+  };
+
+  const setMemorials = (updater: MemorialRecord[] | ((prev: MemorialRecord[]) => MemorialRecord[])) => {
+    setMemorialsState((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      if (effectiveClanId) {
+        apiClient.put(`/families/${effectiveClanId}/events-store`, { items: next }, { params: { kind: 'memorials' } }).catch((err) => {
+          console.error('Lỗi lưu ngày giỗ vào DB:', err);
+        });
+      }
+      return next;
+    });
+  };
 
   // Event State
   const [eventSearch, setEventSearch] = useState('');

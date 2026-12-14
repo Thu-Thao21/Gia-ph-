@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/AI/SMART_EXCEL_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API phân tích cấu trúc file Excel bất kỳ bằng AI và import thông minh vào cây.
 # ============================================================
 """AI Smart Excel Import Controller (MFGMS-AI).
 

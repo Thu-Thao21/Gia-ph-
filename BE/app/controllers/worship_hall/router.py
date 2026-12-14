@@ -221,7 +221,9 @@ async def upload_tablet_portrait(
 ):
     """Anh bai vi (JPG/PNG/WebP <= 5MB, canh dai <= 4000px, nhan dang theo noi dung that; sai -> 422).
     Tu tao ban nho 512px webp canh tep goc (<goc>_thumb.webp). Thay anh cu thi xoa ca tep cu va ban nho cu."""
-    return {"portraitUrl": await _svc(db).set_portrait(clan_id, tablet_id, account, file)}
+    url = await _svc(db).set_portrait(clan_id, tablet_id, account, file)
+    await _persist_worship_files_to_db(db, url)
+    return {"portraitUrl": url}
 
 
 @router.delete("/tablets/{tablet_id}/portrait", response_model=MessageResponse)
@@ -241,7 +243,9 @@ async def upload_hall_cover(
     db: AsyncSession = Depends(get_db),
     account: User = Depends(get_current_account),
 ):
-    return {"coverImageUrl": await _svc(db).set_cover(clan_id, account, file)}
+    url = await _svc(db).set_cover(clan_id, account, file)
+    await _persist_worship_files_to_db(db, url)
+    return {"coverImageUrl": url}
 
 
 @router.delete("/hall/cover", response_model=MessageResponse)
@@ -330,6 +334,49 @@ async def list_tablet_candidates(
     return await _svc(db).list_candidates(clan_id, account, search, generation, limit, offset)
 
 
+async def _ensure_worship_blobs_table(db: AsyncSession) -> None:
+    from sqlalchemy import text
+    await db.execute(text("""
+        CREATE TABLE IF NOT EXISTS worship_image_blobs (
+            filename VARCHAR(255) PRIMARY KEY,
+            content_type VARCHAR(64) NOT NULL,
+            data_base64 TEXT NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+    """))
+
+
+async def _persist_worship_files_to_db(db: AsyncSession, url: Optional[str]) -> None:
+    """Sao lưu file ảnh thờ (gốc + thumbnail) vào Neon PostgreSQL để không bị mất khi Render redeploy."""
+    if not url or "/images/" not in url:
+        return
+    import base64
+    import os
+    from sqlalchemy import text
+    from app.services.worship import hall_service as hs
+
+    fname = os.path.basename(url.split("?")[0])
+    stem, _ = os.path.splitext(fname)
+    candidates = [fname, f"{stem}_thumb.webp"]
+    try:
+        await _ensure_worship_blobs_table(db)
+        for name in candidates:
+            fpath = os.path.join(hs.WORSHIP_IMAGE_DIR, name)
+            if os.path.isfile(fpath):
+                with open(fpath, "rb") as f:
+                    b64 = base64.b64encode(f.read()).decode("ascii")
+                ext = os.path.splitext(name)[1].lower()
+                ctype = {".png": "image/png", ".webp": "image/webp"}.get(ext, "image/jpeg")
+                await db.execute(text("""
+                    INSERT INTO worship_image_blobs (filename, content_type, data_base64)
+                    VALUES (:fn, :ct, :b64)
+                    ON CONFLICT (filename) DO UPDATE SET content_type = EXCLUDED.content_type, data_base64 = EXCLUDED.data_base64
+                """), {"fn": name, "ct": ctype, "b64": b64})
+        await db.commit()
+    except Exception:
+        pass
+
+
 # ----------------------------------------------------------------------------- phuc vu anh
 @router.get("/images/{filename}")
 async def serve_worship_image(
@@ -338,6 +385,35 @@ async def serve_worship_image(
     db: AsyncSession = Depends(get_db),
     account: Optional[User] = Depends(get_optional_account),
 ):
-    """Phuc vu anh phong tho co kiem tra quyen xem; chi anh thuoc phong tho cua dong ho nay."""
-    path, media_type = await _svc(db).resolve_image(clan_id, filename, account)
-    return FileResponse(path, media_type=media_type, headers=SAFE_SERVE_HEADERS)
+    """Phuc vu anh phong tho co kiem tra quyen xem; tu dong khoi phuc tu Neon DB neu o dia Render bi xoa."""
+    import base64
+    import os
+    from fastapi import Response
+    from sqlalchemy import text
+    from app.services.worship import hall_service as hs
+
+    try:
+        path, media_type = await _svc(db).resolve_image(clan_id, filename, account)
+        return FileResponse(path, media_type=media_type, headers=SAFE_SERVE_HEADERS)
+    except Exception as orig_err:
+        clean_name = os.path.basename(filename)
+        if clean_name != filename or ".." in filename:
+            raise orig_err
+        try:
+            await _ensure_worship_blobs_table(db)
+            row = (await db.execute(
+                text("SELECT content_type, data_base64 FROM worship_image_blobs WHERE filename = :fn"),
+                {"fn": clean_name},
+            )).fetchone()
+            if row:
+                raw_bytes = base64.b64decode(row[1])
+                try:
+                    os.makedirs(hs.WORSHIP_IMAGE_DIR, exist_ok=True)
+                    with open(os.path.join(hs.WORSHIP_IMAGE_DIR, clean_name), "wb") as f:
+                        f.write(raw_bytes)
+                except Exception:
+                    pass
+                return Response(content=raw_bytes, media_type=row[0], headers=SAFE_SERVE_HEADERS)
+        except Exception:
+            pass
+        raise orig_err

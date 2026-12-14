@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/ARCHIVE_MEDIA/ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API lưu trữ, tìm kiếm và quản lý tư liệu, hình ảnh gia tộc.
 # ============================================================
 """C07. Archive & Media Controller.
 

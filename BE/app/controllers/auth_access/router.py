@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/AUTH_ACCESS/ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: Định tuyến API đăng nhập, đăng xuất, đổi mật khẩu, quên mật khẩu và kiểm tra phiên.
 # ============================================================
 """Auth routes (api_contract.md section 3). Mounted under /api/v1.
 

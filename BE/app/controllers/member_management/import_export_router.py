@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/MEMBER_MANAGEMENT/IMPORT_EXPORT_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API nhập/xuất dữ liệu thành viên gia phả hàng loạt bằng file Excel.
 # ============================================================
 from __future__ import annotations
 

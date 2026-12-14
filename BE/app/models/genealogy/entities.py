@@ -73,6 +73,7 @@ class FamilyBranch(Base):
     )
 
 
+# MODEL: Bảng PERSONS — Lưu thông tin nhân khẩu thành viên trong cây gia phả (tách biệt với bảng USERS)
 class Person(Base):
     __tablename__ = "persons"
 
@@ -126,6 +127,7 @@ class Person(Base):
     )
 
 
+# MODEL: Bảng RELATIONSHIPS — Lưu các cạnh quan hệ trực tiếp (cha-con PARENT_CHILD, vợ-chồng SPOUSE)
 class Relationship(Base):
     __tablename__ = "relationships"
 
@@ -182,6 +184,7 @@ class Relationship(Base):
     )
 
 
+# MODEL: Bảng PERSON_CLOSURE — Bảng Closure Table lưu mọi đường đi (ancestor_id, descendant_id, depth) phục vụ truy vấn cây O(1)
 class PersonClosure(Base):
     __tablename__ = "person_closure"
 

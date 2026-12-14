@@ -80,6 +80,7 @@ def _name_similarity(name1: str, name2: str) -> float:
 class DataQualityService:
     """Service kiểm định chất lượng dữ liệu, phát hiện trùng lặp & bất thường phả hệ."""
 
+    # CHỨC NĂNG: Phát hiện hồ sơ trùng: So sánh thông tin, tính độ tương đồng và gợi ý gộp
     async def detect_duplicates(
         self,
         persons: List[Person],
@@ -311,6 +312,7 @@ class DataQualityService:
 
         return suggestions[:25]
 
+    # CHỨC NĂNG: Phát hiện bất thường dữ liệu: Kiểm tra ngày sinh/mất, thế hệ hoặc quan hệ không hợp lệ
     async def detect_anomalies(
         self,
         persons: List[Person],

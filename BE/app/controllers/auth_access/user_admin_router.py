@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/AUTH_ACCESS/USER_ADMIN_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API quản trị tài khoản người dùng toàn hệ thống dành cho Super Admin.
 # ============================================================
 """User administration routes (api_contract.md section 4). Mounted under /api/v1.
 
@@ -150,6 +150,9 @@ async def list_admin_audit_logs(
     dependencies=[Depends(require_action(Action.USER_LIST))],
     responses=error_responses(*AUTHENTICATED, ErrorCode.FORBIDDEN, ErrorCode.VALIDATION_ERROR),
 )
+# CHỨC NĂNG: Super Admin lấy danh sách tài khoản người dùng toàn hệ thống (có lọc & phân trang)
+# Input: AdminUserListQuery (từ khóa tìm kiếm, trạng thái, page, page_size)
+# Output: Danh sách tài khoản kèm thông tin phân trang
 async def list_users(
     query: AdminUserListQuery = Depends(),
     users: UserAccessRepository = Depends(get_user_access_repo),

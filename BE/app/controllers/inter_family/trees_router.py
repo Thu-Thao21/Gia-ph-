@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/INTER_FAMILY/TREES_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API xem cây gia phả liên họ được chia sẻ (giới hạn 4 đời, chỉ đọc).
 # ============================================================
 from __future__ import annotations
 
@@ -191,6 +191,7 @@ async def get_network_diagram(
 
 @router.get("/shared-tree/{target_family_id}", response_model=TreeDataResponse)
 @router.get("/families/{target_family_id}/shared-tree", response_model=TreeDataResponse)
+# CHỨC NĂNG: Xem cây gia phả liên họ được chia sẻ (giới hạn 4 đời và chỉ đọc theo chính sách chia sẻ)
 async def get_shared_tree(
     target_family_id: str,
     caller: Caller = Depends(get_caller),

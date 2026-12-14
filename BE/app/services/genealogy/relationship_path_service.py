@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 class RelationshipPathService:
     @staticmethod
+    # CHỨC NĂNG: Tìm đường đi (BFS): Duyệt đồ thị quan hệ gia phả tìm đường ngắn nhất giữa 2 thành viên
     def find_path(
         start_id: str,
         target_id: str,

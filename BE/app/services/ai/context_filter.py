@@ -58,6 +58,7 @@ class AIContextFilterResult:
 class AIContextFilterService:
     """Bộ lọc dữ liệu phả hệ dùng chung trước khi gửi ra mô hình Gemini."""
 
+    # CHỨC NĂNG: Bảo vệ dữ liệu AI: Kiểm tra quyền riêng tư và AI_CONSENTS trước khi đưa dữ liệu vào Prompt
     async def filter_persons_context(
         self,
         db: AsyncSession,

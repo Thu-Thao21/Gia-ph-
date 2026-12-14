@@ -1,7 +1,7 @@
 # ============================================================
 # CHỨC NĂNG: MODULE CONTROLLERS/FAMILY_MANAGEMENT/REGISTRATION_ADMIN_ROUTER.PY
 # Thuộc phân hệ: Backend / controllers
-# Mục đích: Xử lý logic, định tuyến hoặc truy xuất dữ liệu tương ứng trong MFGMS-AI.
+# Mục đích: API Super Admin xét duyệt đơn đăng ký dòng họ và cấp phát tài khoản Trưởng tộc.
 # ============================================================
 """System Admin routes for Business registrations (api_contract.md section 4). Mounted under
 /api/v1. System Admin only: anyone else gets 403 (authorization runs before the path, query,
@@ -189,6 +189,9 @@ async def create_business(
         ErrorCode.VALIDATION_ERROR,
     ),
 )
+# CHỨC NĂNG: Super Admin phê duyệt đơn đăng ký và tự động khởi tạo dòng họ + tài khoản Trưởng tộc
+# Input: registration_id (UUID của đơn đăng ký)
+# Output: Dòng họ mới, tài khoản Trưởng tộc và cập nhật trạng thái đơn sang APPROVED
 async def approve_and_provision(
     registration_id: uuid.UUID,
     request: Request,

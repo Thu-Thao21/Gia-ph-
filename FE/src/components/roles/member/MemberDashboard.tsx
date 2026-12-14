@@ -57,19 +57,12 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
   const [servicePlans, setServicePlans] = useState<any[]>([]);
 
   useEffect(() => {
-    const fallbackPlans = [
-      { plan_id: 'standard', name: 'Gói Tiêu Chuẩn', price_vnd: 99000, max_members: 100, storage_gb: 1 },
-      { plan_id: 'advanced', name: 'Gói Nâng Cao', price_vnd: 299000, max_members: 200, storage_gb: 2, is_popular: true },
-    ];
     fetchServicePlans()
-      .then((plans) => {
-        if (Array.isArray(plans) && plans.length > 0) {
-          setServicePlans(plans);
-        } else {
-          setServicePlans(fallbackPlans);
-        }
+      .then((res: any) => {
+        const list = Array.isArray(res) ? res : (res?.items || res?.data || res?.plans || []);
+        setServicePlans(list);
       })
-      .catch(() => setServicePlans(fallbackPlans));
+      .catch(() => setServicePlans([]));
   }, []);
   const [linkedFamiliesCount, setLinkedFamiliesCount] = useState<number>(0);
   const [membersList, setMembersList] = useState<any[]>([]);
@@ -166,8 +159,42 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
   ]);
 
   // Không tự sinh dữ liệu mẫu giả lập cho Lịch giỗ & Hoạt động gần đây
-  const upcomingEvents = useMemo(() => [], []);
-  const recentActivities = useMemo(() => [], []);
+  const upcomingEvents = useMemo(() => {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const list: any[] = [];
+    membersList.forEach((m: any) => {
+      const rawDeath = m.deathDate || m.death_date;
+      if (!rawDeath || m.isAlive) return;
+      const d = new Date(rawDeath);
+      if (Number.isNaN(d.getTime())) return;
+      const nextAnniv = new Date(currentYear, d.getMonth(), d.getDate());
+      if (nextAnniv < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+        nextAnniv.setFullYear(currentYear + 1);
+      }
+      const diffDays = Math.ceil((nextAnniv.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      if (diffDays >= 0 && diffDays <= 60) {
+        list.push({
+          id: `anniv-${m.id}`,
+          title: `Giỗ: ${m.fullName}`,
+          date: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${nextAnniv.getFullYear()}`,
+          location: 'Từ đường dòng họ',
+          type: 'anniversary',
+          daysLeft: diffDays,
+        });
+      }
+    });
+    return list.sort((a, b) => a.daysLeft - b.daysLeft).slice(0, 5);
+  }, [membersList]);
+
+  const recentActivities = useMemo(() => {
+    return membersList.slice(0, 5).map((m: any, idx: number) => ({
+      id: idx + 1,
+      user: m.fullName,
+      action: `Hồ sơ Đời thứ ${m.generation || '--'} • ${m.branch || 'Chính tộc'}`,
+      time: 'Đã đồng bộ',
+    }));
+  }, [membersList]);
 
   return (
     <>

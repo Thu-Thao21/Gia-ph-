@@ -58,6 +58,7 @@ class GeminiService:
         else:
             self._client = None
 
+    # CHỨC NĂNG: Gọi Google Gemini API: Gửi prompt, xử lý phản hồi an toàn và retry khi lỗi
     async def generate_content_safe(
         self,
         prompt: str,

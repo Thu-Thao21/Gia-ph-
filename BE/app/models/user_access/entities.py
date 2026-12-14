@@ -270,6 +270,7 @@ class AuditLog(Base):
     )
 
 
+# MODEL: Bảng ROLES — Định nghĩa danh sách vai trò phân quyền RBAC (SYSTEM_ADMIN, BUSINESS_OWNER, FAMILY_ADMIN, FAMILY_MEMBER)
 class Role(Base):
     """Maps public.roles (Neon inspect)."""
 
@@ -322,6 +323,7 @@ class RolePermission(Base):
     )
 
 
+# MODEL: Bảng USER_ROLES — Gán vai trò (role_id) cho tài khoản (user_id) trong phạm vi dòng họ (clan_id)
 class UserRole(Base):
     """Maps public.user_roles (Neon inspect)."""
 

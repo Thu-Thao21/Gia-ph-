@@ -250,6 +250,7 @@ class ChatbotService:
             bio=person.bio,
         )
 
+    # CHỨC NĂNG: Phân loại Intent AI: Xác định ý định câu hỏi và trích xuất thực thể liên quan
     async def classify_and_extract_intent(
         self,
         user_message: str,
@@ -1157,6 +1158,7 @@ Quy tắc bắt buộc:
             "person_candidates": [],
         }
 
+    # CHỨC NĂNG: Hỏi đáp AI: Nhận câu hỏi, phân loại intent, lọc dữ liệu theo quyền và trả lời
     async def chat(
         self,
         db: AsyncSession,

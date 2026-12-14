@@ -210,10 +210,6 @@ export const ClanLocationsModule: React.FC<ClanLocationsModuleProps> = ({ clanId
 
       {activeTab === 'map' ? (
         <>
-          {/* Toàn cảnh Bản đồ số: MapLibre (ClanWorldMapSection) — thay cho bản đồ Leaflet cũ, chỉ
-              hiện một bản đồ duy nhất. Dữ liệu địa điểm + mộ phần lấy từ các danh sách đã tải ở trên. */}
-          <ClanWorldMapSection locations={locations} burials={burials} loading={loading} />
-
           {/* Locations Grid */}
           <div>
             <h3 style={{ margin: '0 0 16px', fontSize: '17px', fontWeight: 700, color: '#1e293b' }}>
@@ -341,6 +337,9 @@ export const ClanLocationsModule: React.FC<ClanLocationsModuleProps> = ({ clanId
               </div>
             )}
           </div>
+
+          {/* Toàn cảnh Bản đồ số: MapLibre (ClanWorldMapSection) */}
+          <ClanWorldMapSection locations={locations} burials={burials} loading={loading} />
         </>
       ) : (
         /* Proposals Tab */
